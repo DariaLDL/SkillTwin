@@ -1,1 +1,5 @@
 /shop /shop.html 200
+/achievements /achievements.html 200
+/courses/:course/lesson/:lesson /index.html 200
+/courses/:course /index.html 200
+/lesson/:lesson /index.html 200
