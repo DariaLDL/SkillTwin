@@ -1,0 +1,21 @@
+{
+  "version": "3.0.0",
+  "build": {
+    "version": "3.0.0",
+    "builtAt": "2026-11-30T11:07:42.400Z"
+  },
+  "archives": [
+    {
+      "file": "SkillTwin-3.0-build.zip",
+      "files": 81,
+      "bytes": 753881,
+      "sha256": "c5324c748bd86cfc775e66e274e64ebb7837c5d1e708a4565c0bdeaa11490620"
+    },
+    {
+      "file": "SkillTwin-3.0-screenshots.zip",
+      "files": 16,
+      "bytes": 3128097,
+      "sha256": "eeea4cd78e708f8d8a63c8753d6b6ab674e0b8d20f0ecb182bbfe793a3626ee5"
+    }
+  ]
+}

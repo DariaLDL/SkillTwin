@@ -1,0 +1,13 @@
+{
+  "errors": [],
+  "captures": 12,
+  "mode": "Desktop WebGL; mobile initial character (SVG or WebGL); reduced motion for still images",
+  "desktop": [
+    1440,
+    1050
+  ],
+  "mobile": [
+    390,
+    844
+  ]
+}
