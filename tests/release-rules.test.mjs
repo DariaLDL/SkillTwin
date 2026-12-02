@@ -91,8 +91,22 @@ test("avatars provide real local SVG and escape untrusted initials", () => {
 
 test("every original animation id remains available alongside sleep", async () => {
   const { motions } = await import("../character-motions.js");
-  const { poses } = await import("../twin-studio.js");
-  for (const id of Object.keys(poses)) assert.ok(motions[id], id);
+  // Frozen IDs from the original studio, retained after removing its unused renderer.
+  const originalIds = [
+    "idle",
+    "wave",
+    "think",
+    "sit",
+    "cheer",
+    "point",
+    "cross",
+    "walk",
+    "jump",
+    "dance",
+    "bow",
+    "stretch",
+  ];
+  for (const id of originalIds) assert.ok(motions[id], id);
   assert.ok(motions.sleep);
 });
 

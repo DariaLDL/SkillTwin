@@ -8,3 +8,8 @@ assets/character.bundle.js
 *.tgz
 .env
 .env.*
+test-results-android/
+.DS_Store
+coverage/
+*.pem
+*.key

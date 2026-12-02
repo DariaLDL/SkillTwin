@@ -1,6 +1,0 @@
-{
-  "service": "Supabase auth settings (read only)",
-  "httpStatus": "200",
-  "emailEnabled": true,
-  "signupDisabled": false
-}

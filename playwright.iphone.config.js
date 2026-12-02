@@ -2,7 +2,7 @@ import { defineConfig, devices } from "@playwright/test";
 export default defineConfig({
   testDir: "./tests",
   outputDir: "test-results-iphone",
-  testMatch: "*.mobile.js",
+  testMatch: "iphone.mobile.js",
   workers: 1,
   timeout: 90000,
   expect: { timeout: 10000 },

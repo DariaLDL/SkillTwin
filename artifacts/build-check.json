@@ -1,5 +1,9 @@
 {
   "base": "http://localhost:3001",
-  "checked": 77,
+  "version": "3.0.0",
+  "siteURL": "https://skilltwin-v2.pages.dev",
+  "checked": 477,
+  "files": 255,
+  "indexablePages": 163,
   "issues": []
 }

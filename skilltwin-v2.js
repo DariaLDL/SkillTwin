@@ -19,7 +19,6 @@ import {
   mountCharacter,
   disposeCharacter,
   motions,
-  characterDiagnostics,
 } from "./character-loader.js";
 import {
   wardrobe,
@@ -33,10 +32,44 @@ import {
 } from "./game-rules.js";
 import { cloudState } from "./cloud.js";
 import { courses } from "./courses.js";
-import { full } from "./lesson-content.js";
+import { normalizePath, pageMetadata, updateMetadata } from "./seo.js";
+let full = null,
+  lessonContentPromise = null;
+async function loadLessonContent() {
+  if (full) return true;
+  if (!lessonContentPromise) {
+    let timer;
+    lessonContentPromise = Promise.race([
+      import("./lesson-content.js").then((m) => {
+        full = m.full;
+        return true;
+      }),
+      new Promise((resolve) => {
+        timer = setTimeout(() => resolve(false), 12000);
+      }),
+    ])
+      .catch(() => false)
+      .finally(() => clearTimeout(timer));
+  }
+  return lessonContentPromise;
+}
+function awaitLessonContent() {
+  const requestedPath = path;
+  shell(
+    `<div class="st-card"><h1>Открываем учебные материалы</h1><p role="status">Загружаем урок и практику…</p><a class="st-outline" href="${esc(location.pathname)}?retry=1">Повторить загрузку</a></div>`,
+  );
+  loadLessonContent().then((ok) => {
+    if (path !== requestedPath) return;
+    if (ok) render();
+    else
+      shell(
+        `<div class="st-card"><h1>Материалы не загрузились</h1><p>Проверь соединение и повтори загрузку. Твой прогресс сохранён.</p><a class="st-button" href="${esc(location.pathname)}?retry=1">Повторить загрузку</a></div>`,
+      );
+  });
+}
 const root = document.querySelector("#root"),
   key = "skilltwin:v2:local";
-let path = location.pathname.replace(/\/$/, "").replace(/\.html$/, "") || "/";
+let path = normalizePath(location.pathname);
 const read = (k, d) => {
   try {
     return JSON.parse(localStorage.getItem(k)) ?? d;
@@ -690,7 +723,7 @@ function shell(content, aside = "") {
                 : path === "/companion" || path === "/mentor"
                   ? "twin"
                   : "learn";
-  root.innerHTML = `<div class="st-app" data-page="${active}"><a class="st-skip" href="#main-content">Перейти к содержимому</a><aside class="st-sidebar"><a class="st-logo" href="/learn"><img src="/assets/favicon.svg" alt="" width="41" height="41"><span>skilltwin<span class="st-dot">.</span><small>LEARN. GROW. TOGETHER.</small></span></a><span class="st-nav-label">ТВОЁ ПРОСТРАНСТВО</span><nav aria-label="Основная навигация">${navHTML()}</nav><a class="st-sidebar-journey" href="/companion"><span class="st-level-icon">${icon("star", 20)}</span><div><b>Растёте вместе</b><small>Твин · уровень ${level()}</small></div><div class="st-meter"><i style="width:${xp() % 100}%"></i></div><small>${xp() % 100} / 100 XP до нового уровня</small></a><div class="st-sidebar-end"><a href="/account">${icon("cloud", 18)} ${cloudState().user ? "Облачный аккаунт" : "Сохранить в облаке"} ${icon("arrow", 15)}</a><span class="st-version"><i></i> SkillTwin 3.0 <span>Сделано для роста</span></span></div></aside><div class="st-main"><header class="st-top"><a href="/learn" class="st-mobile-logo"><img src="/assets/favicon.svg" alt="" width="29" height="29">skilltwin<span>.</span></a><div class="st-top-label">МОЁ ПРОСТРАНСТВО <span>/</span> <b>${labels[active]}</b></div><div class="st-top-right"><div class="st-stat st-fire" title="Текущая серия занятий">${icon("flame", 19)} <b>${streak()}</b><small>дней</small></div>${walletHTML()}${audioControls()}<a href="/profile" class="st-avatar" aria-label="Открыть профиль">${avatarMarkup(state.avatarId, state.name)}</a></div></header><div class="st-content ${aside ? "has-aside" : ""}"><main id="main-content" tabindex="-1">${content}</main>${aside ? `<aside class="st-right" aria-label="Цели и прогресс">${aside}</aside>` : ""}</div><footer class="st-footer"><span>Маленькие шаги. Большие перемены.</span><span>Учись в своём ритме <i></i> SkillTwin 3.0</span></footer></div><nav class="st-bottom" aria-label="Мобильная навигация">${nav
+  root.innerHTML = `<div class="st-app" data-page="${active}"><a class="st-skip" href="#main-content">Перейти к содержимому</a><aside class="st-sidebar"><a class="st-logo" href="/learn"><img src="/assets/favicon.svg" alt="" width="41" height="41"><span>skilltwin<span class="st-dot">.</span><small>LEARN. GROW. TOGETHER.</small></span></a><span class="st-nav-label">ТВОЁ ПРОСТРАНСТВО</span><nav aria-label="Основная навигация">${navHTML()}</nav><a class="st-sidebar-journey" href="/companion"><span class="st-level-icon">${icon("star", 20)}</span><div><b>Растёте вместе</b><small>Твин · уровень ${level()}</small></div><div class="st-meter"><i style="width:${xp() % 100}%"></i></div><small>${xp() % 100} / 100 XP до нового уровня</small></a><div class="st-sidebar-end"><a href="/account">${icon("cloud", 18)} ${cloudState().user ? "Облачный аккаунт" : "Сохранить в облаке"} ${icon("arrow", 15)}</a><span class="st-version"><i></i> SkillTwin 3.0 <span>Сделано для роста</span></span></div></aside><div class="st-main"><header class="st-top"><a href="/learn" class="st-mobile-logo"><img src="/assets/favicon.svg" alt="" width="29" height="29">skilltwin<span>.</span></a><div class="st-top-label">МОЁ ПРОСТРАНСТВО <span>/</span> <b>${labels[active]}</b></div><div class="st-top-right"><div class="st-stat st-fire" title="Текущая серия занятий">${icon("flame", 19)} <b>${streak()}</b><small>дней</small></div>${walletHTML()}${audioControls()}<a href="/profile" class="st-avatar" aria-label="Открыть профиль">${avatarMarkup(state.avatarId, state.name)}</a></div></header><div class="st-content ${aside ? "has-aside" : ""}"><main id="main-content" tabindex="-1">${content}</main>${aside ? `<aside class="st-right" aria-label="Цели и прогресс">${aside}</aside>` : ""}</div><footer class="st-footer"><span>Маленькие шаги. Большие перемены. <a href="/about">О платформе</a></span><span>Учись в своём ритме <i></i> SkillTwin 3.0</span></footer></div><nav class="st-bottom" aria-label="Мобильная навигация">${nav
     .filter((n) =>
       ["learn", "courses", "twin", "shop", "profile"].includes(n[0]),
     )
@@ -700,7 +733,7 @@ function shell(content, aside = "") {
     )
     .join("")}</nav></div>`;
   bindAudio();
-  document.title = "SkillTwin 3.0 — " + labels[active];
+  updateMetadata(location.pathname);
   let host = root.querySelector("[data-character]");
   if (host) {
     if (keepCharacter) {
@@ -2214,6 +2247,18 @@ function lesson(c, l) {
   });
 }
 function render() {
+  updateMetadata(location.pathname);
+  const metadata = pageMetadata(location.pathname);
+  if (metadata.kind === "missing") {
+    shell(
+      `<div class="st-card"><h1>Страница не найдена</h1><p>Проверь адрес или выбери курс в каталоге.</p><a class="st-button" href="/courses">К каталогу курсов</a></div>`,
+    );
+    return;
+  }
+  if (!full && (metadata.kind === "lesson" || path === "/mentor")) {
+    awaitLessonContent();
+    return;
+  }
   if (courses.some((c) => "/" + c.id === path)) {
     state.course = path.slice(1);
     save();
@@ -2297,6 +2342,7 @@ function trackTime() {
   if (
     document.hidden ||
     now - lastInput > 90000 ||
+    !(path === "/quick" ? session : lessonSession) ||
     !(/^\/lesson\//.test(path) || /\/lesson\//.test(path) || path === "/quick")
   )
     return;
@@ -2304,7 +2350,7 @@ function trackTime() {
     previous = dailySeconds(state, d),
     oldGoal = previous >= state.goal * 60;
   state.studySeconds = { ...state.studySeconds, [d]: previous + delta };
-  if (now - lastStored > 10000) {
+  if (now - lastStored >= 10000) {
     if (!save()) {
       state.studySeconds[d] = previous;
       toast(
@@ -2334,7 +2380,7 @@ window.addEventListener("pagehide", () => {
 });
 function navigate(url, replace = false) {
   trackTime();
-  path = url.pathname.replace(/\/$/, "").replace(/\.html$/, "") || "/";
+  path = normalizePath(url.pathname);
   if (replace) history.replaceState({}, "", url);
   else history.pushState({}, "", url);
   session = null;
@@ -2378,18 +2424,12 @@ document.addEventListener("click", (e) => {
   navigate(url);
 });
 window.addEventListener("popstate", () => {
-  path = location.pathname.replace(/\/$/, "") || "/";
+  path = normalizePath(location.pathname);
   session = null;
   lessonSession = null;
   shopPreview = null;
   render();
   window.scrollTo({ top: 0, behavior: "instant" });
-});
-// Read-only diagnostics for lifecycle and resource checks.
-window.skillTwinDiagnostics = () => ({
-  ...characterDiagnostics(),
-  version: "3.0.0",
-  path,
 });
 installIPhoneLayout();
 installAudio();

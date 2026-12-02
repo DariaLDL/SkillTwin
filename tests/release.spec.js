@@ -77,13 +77,24 @@ test("pausing the bear survives a route change and a clothing preview", async ({
     "true",
   );
   expect(
-    (await page.evaluate(() => window.skillTwinDiagnostics())).model.paused,
+    (
+      await page.evaluate(async () =>
+        (await import("/character-loader.js")).characterDiagnostics(),
+      )
+    ).model.paused,
   ).toBe(true);
-  const before = (await page.evaluate(() => window.skillTwinDiagnostics()))
-    .model.time;
+  const before = (
+    await page.evaluate(async () =>
+      (await import("/character-loader.js")).characterDiagnostics(),
+    )
+  ).model.time;
   await page.waitForTimeout(200);
   expect(
-    (await page.evaluate(() => window.skillTwinDiagnostics())).model.time,
+    (
+      await page.evaluate(async () =>
+        (await import("/character-loader.js")).characterDiagnostics(),
+      )
+    ).model.time,
   ).toBe(before);
   await page.locator("#twin-motion").click();
   await expect(page.locator("#twin-motion")).toHaveAttribute(
@@ -115,9 +126,13 @@ test("WebGL context loss switches to a working animated bear", async ({
   ).toHaveAttribute("aria-pressed", "true");
   await page.locator("[data-character]").press("Enter");
   await expect(page.locator("#pet-bubble")).toContainText("здорово");
-  expect((await page.evaluate(() => window.skillTwinDiagnostics())).mode).toBe(
-    "vector",
-  );
+  expect(
+    (
+      await page.evaluate(async () =>
+        (await import("/character-loader.js")).characterDiagnostics(),
+      )
+    ).mode,
+  ).toBe("vector");
 });
 test("fallback preview resets a purchased or unpurchased fur colour back to white", async ({
   page,
@@ -187,14 +202,22 @@ test("the app and character controls work while the 3D module is still loading",
   const gate = new Promise((resolve) => {
     release = resolve;
   });
-  await page.route("**/assets/character.bundle.js", async (r) => {
-    await gate;
-    const response = await r.fetch();
-    await r.fulfill({
-      response,
-      body: (await response.text()) + "\nwindow.__skillTwinModelLoaded = true;",
-    });
-  });
+  await page.route(
+    /\/assets\/character(?:-|\.bundle)[^/]*\.js(?:\?.*)?$/,
+    async (r) => {
+      await gate;
+      const response = await r.fetch();
+      const headers = response.headers();
+      delete headers["content-encoding"];
+      delete headers["content-length"];
+      await r.fulfill({
+        status: response.status(),
+        headers,
+        body:
+          (await response.text()) + "\nwindow.__skillTwinModelLoaded = true;",
+      });
+    },
+  );
   await page.goto("/companion");
   await expect(page.locator(".st-app")).toBeVisible();
   await expect(page.locator("[data-character]")).toHaveAttribute(

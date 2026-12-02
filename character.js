@@ -568,7 +568,7 @@ export function mountCharacter(host, options = {}) {
           );
     });
     render();
-    if (renderFrames > 30 && frameIntervalAverage > 80 && !snapshot) {
+    if (renderFrames > 30 && frameIntervalAverage > 50 && !snapshot) {
       queueMicrotask(() => {
         if (!disposed) contextLost();
       });

@@ -1,5 +1,4 @@
-/shop /shop.html 200
-/achievements /achievements.html 200
-/courses/:course/lesson/:lesson /index.html 200
-/courses/:course /index.html 200
-/lesson/:lesson /index.html 200
+# Public courses and lessons are generated as real HTML pages.
+# Cloudflare Pages serves their extensionless URLs and the custom 404.html.
+/index / 301
+/index.html / 301

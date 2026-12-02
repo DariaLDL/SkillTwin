@@ -9,13 +9,17 @@
     "preview": "node tools/server.mjs --dist",
     "test": "node tools/unit-tests.mjs",
     "test:e2e": "playwright test",
-    "format": "prettier --write skilltwin-v2.js skilltwin-3.css character.js character-loader.js character-motions.js iphone-layout.js avatars.js progress-cache.js daily-tasks.js bear-fallback.js game-rules.js companion-personality.js tools/*.mjs tests/*.*js tests/support/*.js playwright*.config.js",
+    "format": "prettier --write boot.js cloud.js seo.js skilltwin-v2.js skilltwin-3.css character.js character-loader.js character-motions.js iphone-layout.js avatars.js progress-cache.js daily-tasks.js bear-fallback.js game-rules.js companion-personality.js tools/*.mjs tests/*.*js tests/support/*.js playwright*.config.js",
     "screenshots": "node tools/capture.mjs",
     "test:iphone": "playwright test -c playwright.iphone.config.js",
-    "test:performance": "node tools/performance.mjs"
+    "test:performance": "node tools/performance.mjs",
+    "test:android": "playwright test -c playwright.android.config.js",
+    "verify:release": "node tools/verify-build.mjs",
+    "test:security": "node tools/security-check.mjs"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.2.8",
+    "@supabase/supabase-js": "2.50.0",
     "three": "0.180.0"
   },
   "devDependencies": {

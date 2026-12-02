@@ -38,27 +38,45 @@ for (const rate of [1, 4]) {
   });
   await page.goto(base + "/learn");
   await page.locator(".st-app").waitFor();
-  const appVisibleMs = await page.evaluate(() => Math.round(performance.now()));
+  const initial = await page.evaluate(() => {
+    const navigation = performance.getEntriesByType("navigation")[0];
+    const resources = performance.getEntriesByType("resource");
+    return {
+      milliseconds: Math.round(performance.now()),
+      encodedBytes:
+        (navigation?.encodedBodySize || 0) +
+        resources.reduce((sum, r) => sum + r.encodedBodySize, 0),
+      requests: resources.length + 1,
+    };
+  });
   await page.locator('.st-bottom a[href="/companion"]').tap();
   await page.locator("[data-character]").waitFor();
   await page.waitForTimeout(5500);
-  let before = await page.evaluate(() => window.skillTwinDiagnostics());
+  let before = await page.evaluate(async () =>
+    (await import("/character-loader.js")).characterDiagnostics(),
+  );
   let started = Date.now();
   await page.waitForTimeout(3000);
-  let after = await page.evaluate(() => window.skillTwinDiagnostics()),
+  let after = await page.evaluate(async () =>
+      (await import("/character-loader.js")).characterDiagnostics(),
+    ),
     elapsed = Date.now() - started;
   if (before.mode !== after.mode) {
     before = after;
     started = Date.now();
     await page.waitForTimeout(3000);
-    after = await page.evaluate(() => window.skillTwinDiagnostics());
+    after = await page.evaluate(async () =>
+      (await import("/character-loader.js")).characterDiagnostics(),
+    );
     elapsed = Date.now() - started;
   }
   results.push({
     cpuSlowdown: rate,
-    network: "1.6 Mbps down / 80 ms latency; local uncompressed HTTP preview",
+    network: "1.6 Mbps down / 80 ms latency; local Brotli/gzip HTTP preview",
     viewport: [390, 844],
-    coldAppVisibleMs: appVisibleMs,
+    coldAppVisibleMs: initial.milliseconds,
+    coldEncodedBytes: initial.encodedBytes,
+    coldRequests: initial.requests,
     mode: after.mode,
     renderedFrames:
       after.mode === before.mode
@@ -84,10 +102,11 @@ const report = {
   environment:
     "Headless Chromium on Linux with software WebGL (SwiftShader). Measurements are emulator diagnostics, not physical iPhone benchmarks.",
   recordedAt: new Date().toISOString(),
+  label: process.env.PERFORMANCE_LABEL || "public-release-candidate",
   results,
 };
 await writeFile(
-  "artifacts/performance-results.json",
+  process.env.PERFORMANCE_OUTPUT || "artifacts/performance-results.json",
   JSON.stringify(report, null, 2),
 );
 console.log(report);

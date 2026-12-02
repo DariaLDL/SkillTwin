@@ -1,11 +1,10 @@
 import { test, expect } from "@playwright/test";
 // An explicit browser-only Supabase contract double. It never creates live users,
 // sends email, changes RLS, or writes to the production database.
-import { fakeSDK } from "./support/auth-sdk.js";
+import { fakeSDK, sdkRequest } from "./support/auth-sdk.js";
 const mock = (page) =>
-  page.route(
-    "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm",
-    (r) => r.fulfill({ contentType: "text/javascript", body: fakeSDK }),
+  page.route(sdkRequest, (r) =>
+    r.fulfill({ contentType: "text/javascript", body: fakeSDK }),
   );
 async function login(
   page,
@@ -81,9 +80,7 @@ test("auth contract: signup confirmation and reset messages do not expose accoun
 });
 
 test("auth unavailable keeps the guest route usable", async ({ page }) => {
-  await page.route("https://cdn.jsdelivr.net/**", (r) =>
-    r.abort("internetdisconnected"),
-  );
+  await page.route(sdkRequest, (r) => r.abort("internetdisconnected"));
   await page.goto("/account");
   await expect(page.locator(".st-auth-note")).toContainText("гостевой режим");
   await page.locator(".st-auth-back").click();
