@@ -1,0 +1,42 @@
+{
+  "baseCommit": "cfd0e31a1d9fd878868a89abd67ad1964c09bad6",
+  "checks": [
+    {
+      "file": "skilltwin-v2.css",
+      "unchanged": true,
+      "sha256": "67f970550540fbcd6ce83f334778e1e8c1ec8fe24736667f0862185d77f59fbf"
+    },
+    {
+      "file": "skilltwin-3.css",
+      "unchanged": true,
+      "sha256": "1a83851e941b281e33fa79431bc6e5abbaa0d8bb80b403e7f2bf563f6523b8b4"
+    },
+    {
+      "file": "character.js",
+      "onlyChange": "adaptive low-FPS threshold 80 ms -> 50 ms; geometry, materials and poses unchanged"
+    },
+    {
+      "file": "auth-config.js",
+      "unchanged": true,
+      "sha256": "9a1faf760ab0266dfeae9f940f0a024241022085cb2006977b5afa96ee94c5e7"
+    },
+    {
+      "file": "account.js",
+      "unchanged": true,
+      "sha256": "ac4d561bf24f97c06bb3ca69fda4a386d91d38ad76f677dc5b95bde3fdb99019"
+    },
+    {
+      "file": "courses.js",
+      "onlyChange": "cpp lesson 21 correct answer: 1 -> 2",
+      "lessonsPreserved": true
+    },
+    {
+      "file": "lesson-content.js",
+      "onlyChange": "cpp lesson 21 correct answer: 1 -> 2",
+      "lessonsPreserved": true
+    }
+  ],
+  "courses": 12,
+  "lessons": 148,
+  "questions": 167
+}

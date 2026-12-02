@@ -1,0 +1,73 @@
+{
+  "version": "3.0.0",
+  "siteURL": "https://skilltwin-v2.pages.dev",
+  "assets": {
+    "character": "/assets/character-AZGF4P6T.js",
+    "app": "/assets/app-HSZYSQFN.js",
+    "account": "/assets/account-4JPATUM7.js",
+    "cloud": "/assets/cloud-S2EWNNVB.js",
+    "supabase": "/assets/supabase-ZVPSS3T6.js",
+    "lessons": "/assets/chunk-4EJYNTBJ.js",
+    "css": "/assets/app-cd060edc6167.css",
+    "boot": "/assets/boot-3719d077c990.js"
+  },
+  "outputs": {
+    "assets/character-AZGF4P6T.js": {
+      "bytes": 544308,
+      "gzipBytes": 142295,
+      "brotliBytes": 141856,
+      "entryPoint": "character.js"
+    },
+    "assets/app-HSZYSQFN.js": {
+      "bytes": 422860,
+      "gzipBytes": 77844,
+      "brotliBytes": 96658,
+      "entryPoint": "skilltwin-v2.js"
+    },
+    "assets/account-4JPATUM7.js": {
+      "bytes": 7599,
+      "gzipBytes": 2176,
+      "brotliBytes": 2303,
+      "entryPoint": "account.js"
+    },
+    "assets/cloud-S2EWNNVB.js": {
+      "bytes": 199,
+      "gzipBytes": 168,
+      "brotliBytes": 153,
+      "entryPoint": "cloud.js"
+    },
+    "assets/chunk-E5C5DDPI.js": {
+      "bytes": 9024,
+      "gzipBytes": 3053,
+      "brotliBytes": 3225
+    },
+    "assets/supabase-ZVPSS3T6.js": {
+      "bytes": 111068,
+      "gzipBytes": 30297,
+      "brotliBytes": 30937,
+      "entryPoint": "supabase-client.js"
+    },
+    "assets/chunk-STEU7V6L.js": {
+      "bytes": 155,
+      "gzipBytes": 144,
+      "brotliBytes": 126,
+      "entryPoint": "node_modules/@supabase/node-fetch/browser.js"
+    },
+    "assets/chunk-PI5NQVGR.js": {
+      "bytes": 455,
+      "gzipBytes": 297,
+      "brotliBytes": 285
+    },
+    "assets/chunk-4EJYNTBJ.js": {
+      "bytes": 755235,
+      "gzipBytes": 94840,
+      "brotliBytes": 138181,
+      "entryPoint": "lesson-content.js"
+    },
+    "assets/chunk-PVAE643M.js": {
+      "bytes": 694,
+      "gzipBytes": 404,
+      "brotliBytes": 392
+    }
+  }
+}
