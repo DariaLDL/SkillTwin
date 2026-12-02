@@ -36,13 +36,13 @@ GitHub Actions `Release checks` выполняет эти проверки дл�
 
 ## 2. Указать основной адрес сайта
 
-Сейчас основной адрес сборки по умолчанию — `https://skilltwin-v2.pages.dev`, как в прежних canonical. Если публикуется другой проект или собственный домен, задайте его **до сборки**:
+Основной адрес подтверждён владельцем: `https://skilltwin-v2.pages.dev/`. Финальная сборка подготовлена явно с этим `SITE_URL`; в метаданных origin нормализуется без завершающего слеша:
 
 ```sh
-SITE_URL=https://your-domain.example npm run build
+SITE_URL=https://skilltwin-v2.pages.dev/ npm run build
 ```
 
-Нужен HTTPS-origin без пути, query и credentials. Один параметр задаёт canonical, Open Graph, Schema.org, sitemap и `llms.txt`. Проверить результат можно в `dist/version.json`, `dist/robots.txt` и `dist/sitemap.xml`. Указывать localhost или временный preview в качестве публичного canonical не нужно.
+Нужен HTTPS-origin без пути, query и credentials. Для будущего переноса на собственный домен замените этот параметр до пересборки. Он задаёт canonical, Open Graph, Schema.org, sitemap и `llms.txt`. Проверить результат можно в `dist/version.json`, `dist/robots.txt` и `dist/sitemap.xml`. Указывать localhost или временный preview в качестве публичного canonical не нужно.
 
 ## 3. Проверить живую авторизацию на staging
 
@@ -66,7 +66,11 @@ SITE_URL=https://your-domain.example npm run build
 - Build command: `npm run build`.
 - Build output directory: `dist`.
 - Node.js: 24.
-- Переменная `SITE_URL`: основной публичный HTTPS-адрес сайта.
+- Переменная `SITE_URL`: `https://skilltwin-v2.pages.dev/`.
+
+Проверка существующего branch preview 2 декабря выявила ошибку поставки: `/version.json` отдаёт HTML исходного шаблона с `<!-- ST:HEAD -->` и `<!-- ST:BOOT -->`, а CSP содержит не подставленные переменные Supabase. Успешный статус Cloudflare deployment сам по себе не подтверждает работоспособность приложения. Настройки dashboard в этой сессии не менялись.
+
+До слияния исправьте build command/output directory на указанные выше и повторите **preview deployment релизной ветки**. Убедитесь, что `/version.json` возвращает JSON версии `3.0.0`, HTML содержит хешированные скрипты, а `_headers` не содержит `{{SUPABASE_ORIGIN}}` или `{{SUPABASE_SOCKET}}`. Затем проверьте главную, кабинет, урок и гардероб на preview. Публиковать исходный корень репозитория нельзя. Не добавляйте Wrangler-конфигурацию, заменяющую неизвестные bindings/vars проекта: сначала необходимо сверить существующую конфигурацию Cloudflare.
 
 Публикуется содержимое `dist/`. В нём есть все реальные HTML-страницы, `_headers`, `_redirects` и `404.html`. Исходные тесты, инструменты, mock SDK и карты исходников в него не входят. При переносе на другой хостинг нужны аналогичные MIME-типы, clean URLs, CSP и обработка 404. Адреса ресурсов рассчитаны на корень домена.
 

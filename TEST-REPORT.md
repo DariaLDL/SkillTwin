@@ -19,7 +19,7 @@
 
 Команда `test:e2e` запускает 39 основных Chromium-сценариев и обход sitemap вместе; при этой проверке обход запускался отдельно и записан в `public-pages-results.json`.
 
-Машинные отчёты: `artifacts/e2e-results.json`, `iphone-results.json`, `android-results.json`, `public-pages-results.json`, `build-check.json`, `security-report.json`. Последняя сборка: `2026-12-02T03:55:04.356Z`. После финальной правки статического режима чтения его сценарий повторён; все JS/CSS assets побайтно совпадают с прошедшими полный браузерный прогон. Сборка содержит 255 файлов.
+Машинные отчёты: `artifacts/e2e-results.json`, `iphone-results.json`, `android-results.json`, `public-pages-results.json`, `build-check.json`, `security-report.json`. Финальная сборка для подтверждённого `SITE_URL=https://skilltwin-v2.pages.dev/`: `2026-12-02T13:07:11.867Z`. Все JS/CSS assets совпадают с прошедшими полный браузерный прогон; повторены 477 проверок ресурсов и страниц, а также 12 снимков через браузерный инструмент проекта, включая WebGL. Сборка содержит 255 файлов.
 
 ## Среда и адаптация
 
@@ -80,9 +80,10 @@ Gitleaks 8.30.1 проверил Git-историю, текущие тексто
 
 ## Что остаётся до production
 
-1. Подтвердить основной домен. Сейчас по умолчанию используется `https://skilltwin-v2.pages.dev`; для другого адреса требуется `SITE_URL` и пересборка.
+1. Основной домен подтверждён: `https://skilltwin-v2.pages.dev/`. Финальная сборка выполнена с этим `SITE_URL`.
 2. На staging проверить настоящие письма, вход/восстановление, Redirect URLs, сохранение на двух устройствах и серверную изоляцию RLS/RPC. В этой сессии разрешены только клиентские auth-сценарии без записей в production.
 3. Проверить на физических iPhone и Android клавиатуру, safe area, касания, FPS и энергопотребление. Эмуляция не заменяет устройства.
-4. Посмотреть Checks обновлённого PR. Workflow добавлен для проверок; шагов deployment в нём нет.
+4. GitHub Actions на исходном коде `b60488f` прошёл полностью: [run 46821053635](https://github.com/DariaLDL/SkillTwin/actions/runs/46821053635), 25 unit + 40 Chromium + 12 iPhone + 9 Android. Шагов deployment в workflow нет.
+5. Исправить настройки Cloudflare Pages до слияния: существующий branch preview отдаёт несобранный HTML-шаблон вместо `/version.json`. Требуются build command `npm run build`, output `dist` и повторный preview deployment. Это внешний блокер публикации; dashboard и production не изменялись. Подробности — [RELEASE-READINESS.md](RELEASE-READINESS.md).
 
 Команды запуска, публикации и отката: [PUBLISHING.md](PUBLISHING.md). Автоматического слияния в main, изменений рабочей базы и публикации production нет.

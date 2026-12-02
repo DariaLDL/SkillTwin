@@ -1,0 +1,40 @@
+{
+  "sourceCommit": "b60488fe6859bcf634c9e9305bc778b2e43f10d1",
+  "build": {
+    "version": "3.0.0",
+    "builtAt": "2026-12-02T13:07:11.867Z",
+    "siteURL": "https://skilltwin-v2.pages.dev",
+    "assets": {
+      "character": "/assets/character-AZGF4P6T.js",
+      "app": "/assets/app-HSZYSQFN.js",
+      "account": "/assets/account-4JPATUM7.js",
+      "cloud": "/assets/cloud-S2EWNNVB.js",
+      "supabase": "/assets/supabase-ZVPSS3T6.js",
+      "lessons": "/assets/chunk-4EJYNTBJ.js",
+      "css": "/assets/app-cd060edc6167.css",
+      "boot": "/assets/boot-3719d077c990.js"
+    }
+  },
+  "command": "SITE_URL=https://skilltwin-v2.pages.dev/ npm run build",
+  "archive": "SkillTwin-3.0-Cloudflare-Pages.zip",
+  "files": 255,
+  "bytes": 1446846,
+  "sha256": "0cd08abd8749675074c254d97a3c949c7b89a13dbeaa9ef3be9df8f12ecc7cf3",
+  "rootContains": [
+    "index.html",
+    "version.json",
+    "_headers",
+    "_redirects",
+    "assets/"
+  ],
+  "runtimeAssetMapMatchesTestedCommit": true,
+  "unresolvedTemplates": false,
+  "cloudflareSettings": {
+    "productionBranch": "main",
+    "buildCommand": "npm run build",
+    "outputDirectory": "dist",
+    "nodeVersion": "24",
+    "SITE_URL": "https://skilltwin-v2.pages.dev/"
+  },
+  "productionPublished": false
+}
