@@ -3,12 +3,12 @@
   "siteURL": "https://skilltwin-v2.pages.dev",
   "assets": {
     "character": "/assets/character-AZGF4P6T.js",
-    "app": "/assets/app-HSZYSQFN.js",
-    "account": "/assets/account-4JPATUM7.js",
+    "app": "/assets/app-5ZSFGOQI.js",
+    "account": "/assets/account-EEK64ADM.js",
     "cloud": "/assets/cloud-S2EWNNVB.js",
     "supabase": "/assets/supabase-ZVPSS3T6.js",
     "lessons": "/assets/chunk-4EJYNTBJ.js",
-    "css": "/assets/app-cd060edc6167.css",
+    "css": "/assets/app-c50204e15f36.css",
     "boot": "/assets/boot-3719d077c990.js"
   },
   "outputs": {
@@ -18,16 +18,16 @@
       "brotliBytes": 141856,
       "entryPoint": "character.js"
     },
-    "assets/app-HSZYSQFN.js": {
-      "bytes": 422860,
-      "gzipBytes": 77844,
-      "brotliBytes": 96658,
+    "assets/app-5ZSFGOQI.js": {
+      "bytes": 435599,
+      "gzipBytes": 80088,
+      "brotliBytes": 99140,
       "entryPoint": "skilltwin-v2.js"
     },
-    "assets/account-4JPATUM7.js": {
-      "bytes": 7599,
-      "gzipBytes": 2176,
-      "brotliBytes": 2303,
+    "assets/account-EEK64ADM.js": {
+      "bytes": 8285,
+      "gzipBytes": 2377,
+      "brotliBytes": 2518,
       "entryPoint": "account.js"
     },
     "assets/cloud-S2EWNNVB.js": {

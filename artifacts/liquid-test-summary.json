@@ -1,0 +1,29 @@
+{
+  "e2e-results.json": {
+    "startTime": "2026-12-03T12:36:05.179Z",
+    "duration": 355716.129,
+    "expected": 42,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "iphone-results.json": {
+    "startTime": "2026-12-03T08:58:38.588Z",
+    "duration": 362103.9,
+    "expected": 12,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "android-results.json": {
+    "startTime": "2026-12-03T08:51:55.712Z",
+    "duration": 388255.94,
+    "expected": 9,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "unitPassed": 25,
+  "uniqueTests": 88,
+  "finalScopedRechecks": 3
+}
