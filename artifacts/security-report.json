@@ -1,0 +1,40 @@
+{
+  "recordedAt": "2026-12-03T12:43:47.228Z",
+  "gitleaksVersion": "8.30.1",
+  "sourceFiles": 89,
+  "sourceSnapshotSHA256": "8b77bebec53e1edae9de90040ebfd450b7aa9fab69e892676d8415d2463d28fd",
+  "checks": [
+    {
+      "scope": "history",
+      "findings": []
+    },
+    {
+      "scope": "working-tree",
+      "findings": []
+    },
+    {
+      "scope": "public-build",
+      "findings": []
+    }
+  ],
+  "npm": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "dependencies": {
+      "prod": 18,
+      "dev": 32,
+      "optional": 27,
+      "peer": 0,
+      "peerOptional": 0,
+      "total": 49
+    },
+    "advisories": []
+  },
+  "publicClientConfiguration": "Supabase publishable browser key retained; no privileged key is included"
+}

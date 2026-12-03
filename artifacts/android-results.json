@@ -1,0 +1,416 @@
+{
+  "config": {
+    "configFile": "/workspace/SkillTwin/playwright.android.config.js",
+    "rootDir": "/workspace/SkillTwin/tests",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "artifacts/android-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/workspace/SkillTwin/test-results-android",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "Pixel-7",
+        "name": "Pixel-7",
+        "testDir": "/workspace/SkillTwin/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "android.mobile.js"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "/workspace/SkillTwin/test-results-android",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "Galaxy-S9",
+        "name": "Galaxy-S9",
+        "testDir": "/workspace/SkillTwin/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "android.mobile.js"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "/workspace/SkillTwin/test-results-android",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "Pixel-5-landscape",
+        "name": "Pixel-5-landscape",
+        "testDir": "/workspace/SkillTwin/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "android.mobile.js"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.56.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "android.mobile.js",
+      "file": "android.mobile.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Android Chrome layout, navigation and readable forms",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel-7",
+              "projectName": "Pixel-7",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 36017,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T08:51:59.453Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b997932a3890eecde7d0-d50f454f14d235735ad5",
+          "file": "support/mobile-flows.js",
+          "line": 5,
+          "column": 3
+        },
+        {
+          "title": "Android Chrome real practice, daily reward, avatar and wardrobe",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel-7",
+              "projectName": "Pixel-7",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 67572,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T08:52:36.101Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b997932a3890eecde7d0-5df4a9b382cc86a35562",
+          "file": "support/mobile-flows.js",
+          "line": 33,
+          "column": 3
+        },
+        {
+          "title": "Android Chrome signup and recovery client flows use an isolated API",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel-7",
+              "projectName": "Pixel-7",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10891,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T08:53:43.693Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b997932a3890eecde7d0-a88286eab114ba53f120",
+          "file": "support/mobile-flows.js",
+          "line": 73,
+          "column": 3
+        },
+        {
+          "title": "Android Chrome layout, navigation and readable forms",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Galaxy-S9",
+              "projectName": "Galaxy-S9",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 61297,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T08:53:57.020Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b997932a3890eecde7d0-63822d048d26af734275",
+          "file": "support/mobile-flows.js",
+          "line": 5,
+          "column": 3
+        },
+        {
+          "title": "Android Chrome real practice, daily reward, avatar and wardrobe",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Galaxy-S9",
+              "projectName": "Galaxy-S9",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 68852,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T08:54:59.110Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b997932a3890eecde7d0-e0b1bc781ff2c83609d7",
+          "file": "support/mobile-flows.js",
+          "line": 33,
+          "column": 3
+        },
+        {
+          "title": "Android Chrome signup and recovery client flows use an isolated API",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Galaxy-S9",
+              "projectName": "Galaxy-S9",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 17355,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T08:56:07.987Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b997932a3890eecde7d0-e7bfe5082e9b5c01896f",
+          "file": "support/mobile-flows.js",
+          "line": 73,
+          "column": 3
+        },
+        {
+          "title": "Android Chrome layout, navigation and readable forms",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel-5-landscape",
+              "projectName": "Pixel-5-landscape",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 35421,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T08:56:28.294Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b997932a3890eecde7d0-34f05f53e0f53fbf0d1d",
+          "file": "support/mobile-flows.js",
+          "line": 5,
+          "column": 3
+        },
+        {
+          "title": "Android Chrome real practice, daily reward, avatar and wardrobe",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel-5-landscape",
+              "projectName": "Pixel-5-landscape",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 70596,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T08:57:04.558Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b997932a3890eecde7d0-219e95a7dd7625286163",
+          "file": "support/mobile-flows.js",
+          "line": 33,
+          "column": 3
+        },
+        {
+          "title": "Android Chrome signup and recovery client flows use an isolated API",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel-5-landscape",
+              "projectName": "Pixel-5-landscape",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8097,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T08:58:15.196Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b997932a3890eecde7d0-76d90f7e2313eda0d147",
+          "file": "support/mobile-flows.js",
+          "line": 73,
+          "column": 3
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-03T08:51:55.712Z",
+    "duration": 388255.94,
+    "expected": 9,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

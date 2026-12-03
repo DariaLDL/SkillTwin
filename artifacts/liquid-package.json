@@ -1,0 +1,22 @@
+{
+  "archive": "SkillTwin-Purple-Liquid-Glass.zip",
+  "files": 259,
+  "bytes": 1461114,
+  "sha256": "bc810a8ff42814fbfa3db5c217380b40590fa368626222d2e25d25ef703ae301",
+  "build": {
+    "version": "3.0.0",
+    "builtAt": "2026-12-03T12:42:49.143Z",
+    "siteURL": "https://skilltwin-v2.pages.dev",
+    "assets": {
+      "character": "/assets/character-AZGF4P6T.js",
+      "app": "/assets/app-5ZSFGOQI.js",
+      "account": "/assets/account-EEK64ADM.js",
+      "cloud": "/assets/cloud-S2EWNNVB.js",
+      "supabase": "/assets/supabase-ZVPSS3T6.js",
+      "lessons": "/assets/chunk-4EJYNTBJ.js",
+      "css": "/assets/app-c50204e15f36.css",
+      "boot": "/assets/boot-3719d077c990.js"
+    }
+  },
+  "productionPublished": false
+}
