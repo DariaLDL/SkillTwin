@@ -11,6 +11,8 @@ export function registerMobileFlows(label, prefix) {
     "/achievements",
     "/lesson/1",
     "/quick",
+    "/skills",
+    "/settings",
   ];
   test(`${label} layout, navigation and readable forms`, async ({
     page,

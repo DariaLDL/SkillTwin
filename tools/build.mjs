@@ -182,7 +182,9 @@ export async function buildSite({
     await transform(
       (await readFile("skilltwin-v2.css", "utf8")) +
         "\n" +
-        (await readFile("skilltwin-3.css", "utf8")),
+        (await readFile("skilltwin-3.css", "utf8")) +
+        "\n" +
+        (await readFile("liquid-glass.css", "utf8")),
       {
         loader: "css",
         minify: true,

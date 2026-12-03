@@ -31,6 +31,9 @@ export const faqs = [
 ];
 const privateRoutes = new Map([
   ["/learn", "Моё обучение"],
+  ["/welcome", "Добро пожаловать"],
+  ["/skills", "Карта навыков"],
+  ["/settings", "Настройки"],
   ["/account", "Аккаунт"],
   ["/profile", "Профиль"],
   ["/progress", "Статистика"],

@@ -16,7 +16,7 @@ test("daily tasks track real answers, claim once and preserve history after refr
     await page.locator("#st-check").click();
     await page.locator("#st-next").click();
   }
-  await page.locator('.st-sidebar nav a[href="/learn"]').click();
+  await page.locator('.st-bottom a[href="/learn"]').click();
   await expect(page.locator("[data-task=answers]")).toHaveClass(/ready/);
   await expect(page.locator("[data-task=lesson]")).not.toHaveClass(/ready/);
   await page.locator("[data-claim-task=answers]").evaluate((b) => {
@@ -31,7 +31,7 @@ test("daily tasks track real answers, claim once and preserve history after refr
   expect(entry.claimed).toEqual(["answers"]);
   await page.reload();
   await expect(page.locator("[data-task=answers]")).toHaveClass(/claimed/);
-  await page.locator('.st-sidebar nav a[href="/progress"]').click();
+  await page.locator('.lg-utilities a[href="/progress"]').click();
   await expect(page.locator(".st-v4-stats")).toContainText(
     "Ежедневных заданий выполнено",
   );
@@ -57,7 +57,7 @@ test("selectable avatars are previewed, saved and restored in the header", async
   ).toBeChecked();
   await page.getByRole("radio", { name: "Зелёный рост", exact: true }).check();
   await page.locator("#st-profile-form button[type=submit]").click();
-  await page.locator('.st-sidebar nav a[href="/learn"]').click();
+  await page.locator('.st-bottom a[href="/learn"]').click();
   expect((await state(page)).avatarId).toBe("leaf");
   await expect(page.locator(".st-avatar path")).toHaveCount(2);
 });
@@ -66,7 +66,7 @@ test("pausing the bear survives a route change and a clothing preview", async ({
 }) => {
   await open(page, "/companion");
   await page.locator("#twin-motion").click();
-  await page.locator('.st-sidebar nav a[href="/shop"]').click();
+  await page.locator('.st-bottom a[href="/shop"]').click();
   await expect(page.locator("#twin-motion")).toHaveAttribute(
     "aria-pressed",
     "true",
@@ -105,6 +105,8 @@ test("pausing the bear survives a route change and a clothing preview", async ({
 test("WebGL context loss switches to a working animated bear", async ({
   page,
 }) => {
+  // Keep the initial GL frame stable on software GPUs; test context loss itself.
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await open(page, "/companion");
   await expect(page.locator("[data-character]")).toHaveAttribute(
     "data-render",

@@ -14,6 +14,9 @@ export { publicRoutes, validateSiteURL, defaultSiteURL };
 export const compatibilityRoutes = [
   "/index",
   "/learn",
+  "/welcome",
+  "/skills",
+  "/settings",
   "/account",
   "/profile",
   "/shop",
@@ -115,7 +118,7 @@ export function renderPage(
       "<!-- ST:CSS -->",
       assets.css
         ? `<link rel="stylesheet" href="${esc(assets.css)}">`
-        : '<link rel="stylesheet" href="/skilltwin-v2.css"><link rel="stylesheet" href="/skilltwin-3.css">',
+        : '<link rel="stylesheet" href="/skilltwin-v2.css"><link rel="stylesheet" href="/skilltwin-3.css"><link rel="stylesheet" href="/liquid-glass.css">',
     )
     .replace(
       "<!-- ST:BODY -->",

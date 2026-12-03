@@ -35,7 +35,7 @@ test("auth contract: validation, login, guest import, sync, logout and account i
   await page.locator("[data-action=import]").click();
   await expect(page.locator("#cloud-status")).toContainText("синхронизирован");
   await page.locator(".st-auth-back").click();
-  await page.locator('.st-sidebar nav a[href="/profile"]').click();
+  await page.locator('.st-bottom a[href="/profile"]').click();
   await expect(page.locator("[name=name]")).toHaveValue("Гостевой ученик");
   await page.locator("[name=name]").fill("Аккаунт один");
   await page.locator("#st-profile-form button").click();
@@ -47,13 +47,13 @@ test("auth contract: validation, login, guest import, sync, logout and account i
   await login(page, "two@example.test");
   await expect(page.locator("[data-action=sync]")).toBeVisible();
   await page.locator(".st-auth-back").click();
-  await page.locator('.st-sidebar nav a[href="/profile"]').click();
+  await page.locator('.st-bottom a[href="/profile"]').click();
   await expect(page.locator("[name=name]")).toHaveValue("");
   await page.goto("/account");
   await page.locator("[data-action=logout]").click();
   await login(page);
   await page.locator(".st-auth-back").click();
-  await page.locator('.st-sidebar nav a[href="/profile"]').click();
+  await page.locator('.st-bottom a[href="/profile"]').click();
   await expect(page.locator("[name=name]")).toHaveValue("Аккаунт один");
 });
 

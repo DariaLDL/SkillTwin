@@ -648,7 +648,8 @@ const navHTML = () =>
     .join("");
 let character = null,
   characterPath = null,
-  animationsPaused = false;
+  animationsPaused = Boolean(read("skilltwin:ui:liquid", {}).calm);
+document.documentElement.dataset.calmMotion = String(animationsPaused);
 const appearance = (over = {}) => ({
   color: twinColor(),
   outfit: equipped("outfit"),
@@ -706,6 +707,9 @@ function shell(content, aside = "") {
     achievements: "Достижения",
     profile: "Профиль",
     progress: "Статистика",
+    settings: "Настройки",
+    skills: "Карта навыков",
+    welcome: "Добро пожаловать",
   };
   active =
     path === "/shop"
@@ -723,13 +727,15 @@ function shell(content, aside = "") {
                 : path === "/companion" || path === "/mentor"
                   ? "twin"
                   : "learn";
-  root.innerHTML = `<div class="st-app" data-page="${active}"><a class="st-skip" href="#main-content">Перейти к содержимому</a><aside class="st-sidebar"><a class="st-logo" href="/learn"><img src="/assets/favicon.svg" alt="" width="41" height="41"><span>skilltwin<span class="st-dot">.</span><small>LEARN. GROW. TOGETHER.</small></span></a><span class="st-nav-label">ТВОЁ ПРОСТРАНСТВО</span><nav aria-label="Основная навигация">${navHTML()}</nav><a class="st-sidebar-journey" href="/companion"><span class="st-level-icon">${icon("star", 20)}</span><div><b>Растёте вместе</b><small>Твин · уровень ${level()}</small></div><div class="st-meter"><i style="width:${xp() % 100}%"></i></div><small>${xp() % 100} / 100 XP до нового уровня</small></a><div class="st-sidebar-end"><a href="/account">${icon("cloud", 18)} ${cloudState().user ? "Облачный аккаунт" : "Сохранить в облаке"} ${icon("arrow", 15)}</a><span class="st-version"><i></i> SkillTwin 3.0 <span>Сделано для роста</span></span></div></aside><div class="st-main"><header class="st-top"><a href="/learn" class="st-mobile-logo"><img src="/assets/favicon.svg" alt="" width="29" height="29">skilltwin<span>.</span></a><div class="st-top-label">МОЁ ПРОСТРАНСТВО <span>/</span> <b>${labels[active]}</b></div><div class="st-top-right"><div class="st-stat st-fire" title="Текущая серия занятий">${icon("flame", 19)} <b>${streak()}</b><small>дней</small></div>${walletHTML()}${audioControls()}<a href="/profile" class="st-avatar" aria-label="Открыть профиль">${avatarMarkup(state.avatarId, state.name)}</a></div></header><div class="st-content ${aside ? "has-aside" : ""}"><main id="main-content" tabindex="-1">${content}</main>${aside ? `<aside class="st-right" aria-label="Цели и прогресс">${aside}</aside>` : ""}</div><footer class="st-footer"><span>Маленькие шаги. Большие перемены. <a href="/about">О платформе</a></span><span>Учись в своём ритме <i></i> SkillTwin 3.0</span></footer></div><nav class="st-bottom" aria-label="Мобильная навигация">${nav
+  if (path === "/settings" || path === "/skills") active = path.slice(1);
+  if (path === "/" || path === "/welcome") active = "welcome";
+  root.innerHTML = `<div class="st-app" data-page="${active}"><div class="lg-ambient" aria-hidden="true"><i></i><i></i></div><a class="st-skip" href="#main-content">Перейти к содержимому</a><aside class="st-sidebar"><a class="st-logo" href="/learn"><img src="/assets/favicon.svg" alt="" width="41" height="41"><span>skilltwin<span class="st-dot">.</span><small>LEARN. GROW. TOGETHER.</small></span></a><span class="st-nav-label">ТВОЁ ПРОСТРАНСТВО</span><nav aria-label="Основная навигация">${navHTML()}</nav><a class="st-sidebar-journey" href="/companion"><span class="st-level-icon">${icon("star", 20)}</span><div><b>Растёте вместе</b><small>Твин · уровень ${level()}</small></div><div class="st-meter"><i style="width:${xp() % 100}%"></i></div><small>${xp() % 100} / 100 XP до нового уровня</small></a><div class="st-sidebar-end"><a href="/account">${icon("cloud", 18)} ${cloudState().user ? "Облачный аккаунт" : "Сохранить в облаке"} ${icon("arrow", 15)}</a><span class="st-version"><i></i> SkillTwin 3.0 <span>Сделано для роста</span></span></div></aside><div class="st-main"><header class="st-top"><a href="/learn" class="st-mobile-logo"><img src="/assets/favicon.svg" alt="" width="29" height="29">skilltwin<span>.</span></a><div class="st-top-label">МОЁ ПРОСТРАНСТВО <span>/</span> <b>${labels[active]}</b></div><div class="st-top-right"><div class="st-stat st-fire" title="Текущая серия занятий">${icon("flame", 19)} <b>${streak()}</b><small>дней</small></div>${walletHTML()}${audioControls()}<nav class="lg-utilities" aria-label="Инструменты"><a href="/achievements" aria-label="Достижения">${icon("award", 20)}</a><a href="/skills" aria-label="Карта навыков">${icon("sparkles", 20)}</a><a href="/progress" aria-label="Статистика">${icon("chart", 20)}</a><a href="/settings" aria-label="Настройки приложения">${icon("settings", 20)}</a></nav><a href="/profile" class="st-avatar" aria-label="Открыть профиль">${avatarMarkup(state.avatarId, state.name)}</a></div></header><div class="st-content ${aside ? "has-aside" : ""}"><main id="main-content" tabindex="-1">${content}</main>${aside ? `<aside class="st-right" aria-label="Цели и прогресс">${aside}</aside>` : ""}</div><footer class="st-footer"><span>Маленькие шаги. Большие перемены. <a href="/about">О платформе</a></span><span>Учись в своём ритме <i></i> SkillTwin 3.0</span></footer></div><nav class="st-bottom" aria-label="Мобильная навигация">${nav
     .filter((n) =>
       ["learn", "courses", "twin", "shop", "profile"].includes(n[0]),
     )
     .map(
       ([i, t, h]) =>
-        `<a class="st-nav ${i === active ? "on" : ""}" ${i === active ? 'aria-current="page"' : ""} href="${h}">${icon(i)}<span>${t}</span></a>`,
+        `<a class="st-nav ${i === active ? "on" : ""}" aria-label="${t}" ${i === active ? 'aria-current="page"' : ""} href="${h}">${icon(i)}<span>${{ learn: "Главная", courses: "Курсы", twin: "Твин", shop: "Стиль", profile: "Профиль" }[i] || t}</span></a>`,
     )
     .join("")}</nav></div>`;
   bindAudio();
@@ -909,6 +915,70 @@ function avatarPicker() {
   return `<fieldset class="st-avatar-picker"><legend>Твой аватар</legend><div class="st-avatar-options">${avatars.map((a) => `<label class="st-avatar-option"><input type="radio" name="avatar" value="${a.id}" aria-label="${a.name}" ${(state.avatarId || "initials") === a.id ? "checked" : ""}><span>${avatarMarkup(a.id, state.name)}</span><small>${a.name}</small></label>`).join("")}</div></fieldset>`;
 }
 
+function welcome() {
+  shell(
+    `<section class="lg-onboarding"><div class="lg-intro-copy"><span class="st-eyebrow">ТВОЯ СЛЕДУЮЩАЯ ВЕРСИЯ</span><h1>Маленький шаг.<br><span>Большое будущее.</span></h1><p>Осваивай новые навыки в своём ритме. Твин будет рядом на каждом шаге.</p><a class="st-button" href="/learn">Начать обучение ${icon("arrow", 18)}</a><a class="lg-signin" href="/account">У меня уже есть аккаунт ${icon("chevron", 12)}</a><div class="lg-intro-meta"><div><strong>12</strong><small>направлений</small></div><div><strong>148</strong><small>шагов к новому</small></div><div><strong>Твой</strong><small>темп обучения</small></div></div></div><div class="lg-intro-stage">${bearHost("wave", "lg-intro-bear")}<span class="lg-intro-caption">${icon("sparkles", 15)} Твой цифровой компаньон</span></div></section>`,
+  );
+}
+function skillMap() {
+  const c = course(),
+    lessons = list(c),
+    n = lessons.filter((l) => done(c, l)).length,
+    next = lessons.find((l) => !done(c, l));
+  shell(
+    `<div class="st-page-heading"><div><span class="st-eyebrow">ТВОЯ ТРАЕКТОРИЯ</span><h1>Карта возможностей<span class="st-heading-dot">.</span></h1><p>Каждый урок — новый навык. Выбери точку и продолжи свой путь.</p></div><a class="st-outline" href="/courses">Все направления ${icon("arrow", 16)}</a></div>${picker()}<section class="lg-route-summary"><strong>${Math.round((n / lessons.length) * 100)}%</strong><div><h2>${esc(c.title)}</h2><p>${n} из ${lessons.length} уроков завершено · ${esc(c.outcome)}</p></div></section>${c.modules.map((m, i) => `<section class="lg-map-module"><header><span>${String(i + 1).padStart(2, "0")}</span><div><h2>${esc(m.title)}</h2><small>${m.lessons.filter((l) => done(c, l)).length} / ${m.lessons.length} шагов</small></div></header><div class="lg-map-nodes">${m.lessons.map((l) => `<a class="lg-skill-node ${done(c, l) ? "done" : l.id === next?.id ? "current" : ""}" data-skill-node href="${href(c, l)}" aria-label="${esc(l.title)} · ${done(c, l) ? "Завершён" : l.id === next?.id ? "Следующий урок" : "Открыть урок"}"><span>${icon(done(c, l) ? "check" : l.id === next?.id ? "play" : "learn", 22)}</span><b>${esc(l.title)}</b>${l.id === next?.id ? "<em>Продолжить</em>" : `<small>${l.minutes} мин</small>`}</a>`).join("")}</div></section>`).join("")}`,
+  );
+  document.querySelector("#st-course").onchange = (e) => {
+    const previous = state.course;
+    state.course = e.target.value;
+    if (!save()) {
+      state.course = previous;
+      toast("Не удалось сохранить направление.");
+      return;
+    }
+    skillMap();
+  };
+}
+function settingsPage() {
+  const a = audioSettings(),
+    ui = read("skilltwin:ui:liquid", { calm: false });
+  shell(
+    `<div class="st-page-heading"><div><span class="st-eyebrow">ТВОЙ РИТМ. ТВОИ ПРАВИЛА.</span><h1>Настройки<span class="st-heading-dot">.</span></h1><p>Создай пространство, в котором тебе комфортно учиться.</p></div></div><form id="lg-settings-form" class="lg-settings-grid"><section class="st-card"><h2>Учёба и атмосфера</h2><label class="lg-setting"><span>Ежедневная цель<small>Небольшой ориентир. Без штрафов за пропуски.</small></span><select name="goal">${[5, 10, 15, 20].map((n) => `<option value="${n}" ${state.goal === n ? "selected" : ""}>${n} минут</option>`).join("")}</select></label><label class="lg-setting"><span>Звуки игры<small>Мягкие отклики на ответы и награды.</small></span><input name="effects" type="checkbox" ${a.effects ? "checked" : ""}></label><label class="lg-setting"><span>Фоновая музыка<small>Спокойный фон для концентрации.</small></span><input name="music" type="checkbox" ${a.music ? "checked" : ""}></label><label class="lg-setting"><span>Громкость</span><input name="volume" type="range" min="0" max="100" value="${Math.round(a.volume * 100)}" aria-label="Громкость музыки"></label><label class="lg-setting"><span>Спокойные анимации<small>Останавливает световые волны и движение Твина. Настройка этого устройства.</small></span><input name="calm" type="checkbox" ${ui.calm ? "checked" : ""}></label><button class="st-button" type="submit">Сохранить настройки ${icon("check", 16)}</button><p id="lg-settings-status" role="status" aria-live="polite"></p></section><section class="st-card"><span class="st-eyebrow">ВСЁ ВАЖНОЕ — С ТОБОЙ</span><h2>Аккаунт и данные</h2><p>${cloudState().user ? "Облачное сохранение подключено." : "Сейчас прогресс хранится в этом браузере. Войди, чтобы продолжать на других устройствах."}</p><a class="lg-journey-link" href="/account"><span>${icon("cloud", 22)}<b>${cloudState().user ? "Управление аккаунтом" : "Подключить аккаунт"}</b></span>${icon("arrow", 17)}</a><a class="lg-journey-link" href="/profile"><span>${icon("profile", 22)}<b>Профиль и аватар</b></span>${icon("arrow", 17)}</a><a class="lg-journey-link" href="/achievements"><span>${icon("award", 22)}<b>Твои достижения</b></span>${icon("arrow", 17)}</a><a class="lg-journey-link" href="/progress"><span>${icon("chart", 22)}<b>Статистика обучения</b></span>${icon("arrow", 17)}</a><a class="st-text-link" href="/about">О SkillTwin ${icon("arrow", 16)}</a></section></form>`,
+  );
+  document.querySelector("#lg-settings-form").onsubmit = (e) => {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget),
+      previous = state.goal;
+    const goal = Number(f.get("goal"));
+    if (![5, 10, 15, 20].includes(goal)) return;
+    state.goal = goal;
+    if (!save()) {
+      state.goal = previous;
+      document.querySelector("#lg-settings-status").textContent =
+        "Не удалось сохранить. Проверь свободное место браузера.";
+      return;
+    }
+    const calm = f.has("calm");
+    try {
+      localStorage.setItem("skilltwin:ui:liquid", JSON.stringify({ calm }));
+    } catch {
+      document.querySelector("#lg-settings-status").textContent =
+        "Цель сохранена. Настройку анимаций сохранить не удалось.";
+      return;
+    }
+    setAudio({
+      effects: f.has("effects"),
+      music: f.has("music"),
+      volume: Number(f.get("volume")) / 100,
+    });
+    animationsPaused = calm;
+    document.documentElement.dataset.calmMotion = String(calm);
+    settingsPage();
+    document.querySelector("#lg-settings-status").textContent =
+      "Настройки сохранены";
+  };
+}
+
 function home() {
   const c = course(),
     all = list(c),
@@ -930,7 +1000,7 @@ function home() {
     )
     .join("");
   shell(
-    `<div class="st-page-heading"><div><span class="st-eyebrow"><i class="st-small-sun">${icon("sun", 15)}</i> НОВЫЙ ДЕНЬ — НОВЫЕ ВОЗМОЖНОСТИ</span><h1>${state.name ? "Привет, " + esc(state.name) + "!" : "Привет! Рады тебя видеть"}<span class="st-heading-dot">.</span></h1><p>Давай сделаем ещё один шаг к тому, что тебе интересно.</p></div><span class="st-date">${new Date().toLocaleDateString("ru-RU", { day: "numeric", month: "long" })}</span></div><section class="st-welcome"><div class="st-welcome-copy"><span class="st-hero-tag"><i></i> ТВОЙ СПУТНИК В МИРЕ ЗНАНИЙ</span><h2>Ты учишься.<br>Твин растёт<span>.</span></h2><p>Новые навыки, маленькие победы<br>и друг, который всегда рядом.</p><a class="st-button" href="${next ? href(c, next) : "/courses"}">${num ? "Продолжить обучение" : "Начать свой путь"} ${icon("arrow", 18)}</a><div class="st-welcome-foot"><span class="st-mini-avatars" aria-hidden="true"><i>${icon("learn", 12)}</i><i>${icon("practice", 12)}</i><i>${icon("star", 12)}</i></span><span>Учимся с интересом.<br><b>Растём в своём темпе.</b></span></div></div><div class="st-bear-world"><div class="st-world-orbit orbit-one"></div><div class="st-world-orbit orbit-two"></div><span class="st-world-speck speck-one">✦</span><span class="st-world-speck speck-two">✧</span><div class="st-floating-card st-floating-code">${icon("code", 22)}<i></i><i></i></div><div class="st-floating-card st-floating-book">${icon("learn", 24)}</div><div class="st-bear-speech">${num ? "Растём вместе!" : "Давай знакомиться!"} <span>Я — ${esc(state.twinName || "Твин")}</span></div>${bearHost("wave", "st-home-bear")}<a href="/companion" class="st-bear-name"><span class="st-online"></span>${esc(state.twinName || "Твин")} <small>Уровень ${level()}</small>${icon("chevron", 13)}</a></div></section><section class="st-continue"><div class="st-course-monogram" style="--course-h:${worldTheme(c.id)[0]}">${esc(c.symbol)}</div><div class="st-continue-info"><span>${num ? "ПРОДОЛЖАЕМ С ТОГО ЖЕ МЕСТА" : "ТВОЙ ПЕРВЫЙ КУРС"}</span><h3>${esc(c.title)}</h3><div class="st-continue-progress"><div class="st-meter"><i style="width:${(num / all.length) * 100}%"></i></div><small>${num} / ${all.length}</small></div></div><a class="st-round-button" href="${next ? href(c, next) : "/courses"}" aria-label="${next ? "Открыть следующий урок" : "Выбрать курс"}">${icon("arrow", 20)}</a></section>${dailyTasksMarkup()}<div class="st-section-title"><div><span class="st-eyebrow">ТВОЯ ТРАЕКТОРИЯ</span><h2>Подойдёт именно тебе</h2></div><a href="/courses">Все курсы ${icon("arrow", 16)}</a></div><div class="st-recommendations">${recommendations()
+    `<div class="st-page-heading"><div><span class="st-eyebrow"><i class="st-small-sun">${icon("sun", 15)}</i> НОВЫЙ ДЕНЬ — НОВЫЕ ВОЗМОЖНОСТИ</span><h1>${state.name ? "Привет, " + esc(state.name) + "!" : "Привет! Рады тебя видеть"}<span class="st-heading-dot">.</span></h1><p>Давай сделаем ещё один шаг к тому, что тебе интересно.</p></div><span class="st-date">${new Date().toLocaleDateString("ru-RU", { day: "numeric", month: "long" })}</span></div><section class="st-welcome"><div class="st-welcome-copy"><span class="st-hero-tag"><i></i> ТВОЙ СПУТНИК В МИРЕ ЗНАНИЙ</span><h2>Ты учишься.<br>Твин растёт<span>.</span></h2><p>Новые навыки, маленькие победы<br>и друг, который всегда рядом.</p><a class="st-button" href="${next ? href(c, next) : "/courses"}">${num ? "Продолжить обучение" : "Начать свой путь"} ${icon("arrow", 18)}</a><div class="st-welcome-foot"><span class="st-mini-avatars" aria-hidden="true"><i>${icon("learn", 12)}</i><i>${icon("practice", 12)}</i><i>${icon("star", 12)}</i></span><span>Учимся с интересом.<br><b>Растём в своём темпе.</b></span></div></div><div class="st-bear-world"><div class="st-world-orbit orbit-one"></div><div class="st-world-orbit orbit-two"></div><span class="st-world-speck speck-one">✦</span><span class="st-world-speck speck-two">✧</span><div class="st-floating-card st-floating-code">${icon("code", 22)}<i></i><i></i></div><div class="st-floating-card st-floating-book">${icon("learn", 24)}</div><div class="st-bear-speech">${num ? "Растём вместе!" : "Давай знакомиться!"} <span>Я — ${esc(state.twinName || "Твин")}</span></div>${bearHost("wave", "st-home-bear")}<a href="/companion" class="st-bear-name"><span class="st-online"></span>${esc(state.twinName || "Твин")} <small>Уровень ${level()}</small>${icon("chevron", 13)}</a></div></section><section class="st-continue"><div class="st-course-monogram" style="--course-h:${worldTheme(c.id)[0]}">${esc(c.symbol)}</div><div class="st-continue-info"><span>${num ? "ПРОДОЛЖАЕМ С ТОГО ЖЕ МЕСТА" : "ТВОЙ ПЕРВЫЙ КУРС"}</span><h3>${esc(c.title)}</h3><div class="st-continue-progress"><div class="st-meter"><i style="width:${(num / all.length) * 100}%"></i></div><small>${num} / ${all.length}</small></div></div><a class="st-round-button" href="${next ? href(c, next) : "/courses"}" aria-label="${next ? "Открыть следующий урок" : "Выбрать курс"}">${icon("arrow", 20)}</a></section><a class="lg-journey-link" href="/skills"><span>${icon("sparkles", 24)}<span><b>Твой личный маршрут</b><small>${num} / ${all.length} шагов · ${esc(c.title)}</small></span></span>${icon("arrow", 18)}</a>${dailyTasksMarkup()}<div class="st-section-title"><div><span class="st-eyebrow">ТВОЯ ТРАЕКТОРИЯ</span><h2>Подойдёт именно тебе</h2></div><a href="/courses">Все курсы ${icon("arrow", 16)}</a></div><div class="st-recommendations">${recommendations()
       .map(
         ({ c, l, why, review }) =>
           `<a href="${href(c, l)}" class="st-recommendation"><div class="st-rec-art" style="--course-h:${worldTheme(c.id)[0]}"><span>${icon(c.id === "ai" ? "sparkles" : ["python", "java", "javascript", "cpp", "sql", "web"].includes(c.id) ? "code" : "chart", 32)}</span><b>${esc(c.symbol)}</b><i>✦</i></div><div class="st-rec-info"><span>${esc(courseGroupName(c))} <i>·</i> ${l.minutes} мин</span><h3>${esc(l.title)}</h3><p>${why}</p><div class="st-rec-bottom"><small>${review ? "Повторить" : "Открыть урок"}</small>${icon("arrow", 17)}</div></div></a>`,
@@ -1418,8 +1488,8 @@ const worldThemes = {
 };
 const worldTheme = (id) => worldThemes[id] || worldThemes.ai;
 const worldArt = (id, symbol) => {
-  const [h, label, draw] = worldTheme(id);
-  return `<div class="st-world-art" style="--world-h:${h}" aria-hidden="true"><span class="st-world-label">${esc(label)}</span><svg viewBox="0 0 260 170" fill="none"><circle cx="130" cy="98" r="66" stroke="currentColor" opacity=".13" stroke-width="1.5" stroke-dasharray="4 7"/><circle cx="130" cy="98" r="53" fill="currentColor" opacity=".09"/><rect x="65" y="38" width="130" height="116" rx="22" fill="white" opacity=".60" transform="rotate(-7 130 96)"/><rect x="67" y="40" width="126" height="115" rx="22" fill="white" opacity=".96"/><path d="${draw}" transform="translate(13 8) scale(.9)" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 65l5 11 11 5-11 5-5 11-5-11-11-5 11-5z M219 111l4 8 8 4-8 4-4 8-4-8-8-4 8-4z" fill="currentColor" opacity=".55"/><circle cx="210" cy="53" r="5" fill="currentColor" opacity=".55"/></svg><span class="st-world-symbol">${esc(symbol)}</span></div>`;
+  const [h, label] = worldTheme(id);
+  return `<div class="st-world-art lg-course-cover" style="--world-h:${h}" aria-hidden="true"><span class="st-world-label">${esc(label)}</span><svg viewBox="0 0 360 200" fill="none"><defs><linearGradient id="lg-${id}" x1="100" y1="20" x2="270" y2="190" gradientUnits="userSpaceOnUse"><stop stop-color="hsl(${h} 85% 85%)"/><stop offset=".4" stop-color="hsl(${h} 75% 64%)"/><stop offset="1" stop-color="hsl(${h} 65% 30%)"/></linearGradient></defs><g transform="translate(180 110) rotate(-30)"><ellipse rx="88" ry="46" stroke="url(#lg-${id})" stroke-width="24"/><ellipse rx="105" ry="64" stroke="url(#lg-${id})" opacity=".15"/><ellipse rx="60" ry="90" stroke="url(#lg-${id})" stroke-width="13" opacity=".75"/><ellipse rx="130" ry="78" stroke="url(#lg-${id})" opacity=".12"/></g><circle cx="265" cy="55" r="7" fill="url(#lg-${id})"/><path d="M40 172h70M285 30h35" stroke="url(#lg-${id})" opacity=".4"/></svg><span class="st-world-symbol">${esc(symbol)}</span></div>`;
 };
 function catalog() {
   const baseItems = courses.map((c, i) => {
@@ -2249,6 +2319,18 @@ function lesson(c, l) {
 function render() {
   updateMetadata(location.pathname);
   const metadata = pageMetadata(location.pathname);
+  if (path === "/" || path === "/welcome") {
+    welcome();
+    return;
+  }
+  if (path === "/skills") {
+    skillMap();
+    return;
+  }
+  if (path === "/settings") {
+    settingsPage();
+    return;
+  }
   if (metadata.kind === "missing") {
     shell(
       `<div class="st-card"><h1>Страница не найдена</h1><p>Проверь адрес или выбери курс в каталоге.</p><a class="st-button" href="/courses">К каталогу курсов</a></div>`,
@@ -2415,7 +2497,7 @@ document.addEventListener("click", (e) => {
   )
     return;
   if (
-    !/^\/(learn|courses(?:\/.*)?|lesson\/\d+|quick|companion|shop|profile|progress|dashboard|achievements|practice|mentor)?\/?$/.test(
+    !/^\/(learn|welcome|skills|settings|courses(?:\/.*)?|lesson\/\d+|quick|companion|shop|profile|progress|dashboard|achievements|practice|mentor)?\/?$/.test(
       url.pathname,
     )
   )

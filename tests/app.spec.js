@@ -81,7 +81,7 @@ test("fresh dashboard, real recommendations, navigation and history", async ({
     "0 / 14",
   );
   await expect(page.locator("[data-daily-minutes]")).toContainText("0");
-  await page.locator('.st-sidebar nav a[href="/courses"]').click();
+  await page.locator('.st-bottom a[href="/courses"]').click();
   await expect(page.locator(".st-course-card:not(.is-soon)")).toHaveCount(12);
   await page.locator("#catalog-search").fill("python");
   await expect(page.locator(".st-course-card")).toHaveCount(1);
@@ -103,7 +103,7 @@ test("profile and character preferences survive refresh; every motion and turn w
   await page.reload();
   await expect(page.locator("[name=name]")).toHaveValue("Дарья");
   await expect(page.locator("[name=goal]")).toHaveValue("15");
-  await page.locator('.st-sidebar nav a[href="/companion"]').click();
+  await page.locator('.st-bottom a[href="/companion"]').click();
   for (const pose of [
     "wave",
     "walk",
@@ -198,7 +198,7 @@ test("complete AI lesson, keep draft, receive one reward, buy glasses and keep c
       () => JSON.parse(localStorage.getItem("skilltwin:v1:progress")).completed,
     ),
   ).toContain(1);
-  await page.locator('.st-sidebar nav a[href="/shop"]').click();
+  await page.locator('.st-bottom a[href="/shop"]').click();
   await expect(page.locator(".st-shop-balance b")).toHaveText("40");
   await page.locator("[data-try=glasses]").click();
   await page.locator("#confirm-purchase").click();
@@ -219,7 +219,7 @@ test("complete AI lesson, keep draft, receive one reward, buy glasses and keep c
     finished: true,
     chest: true,
   });
-  await page.locator('.st-sidebar nav a[href="/achievements"]').click();
+  await page.locator('.lg-utilities a[href="/achievements"]').click();
   await expect(page.locator(".st-achievement-card.earned")).toHaveCount(2);
 });
 
@@ -316,8 +316,8 @@ test("3D mounts once, releases resources on route changes and respects pause", a
   );
   expect(initial.textures).toBe(1);
   for (let i = 0; i < 6; i++) {
-    await page.locator('.st-sidebar nav a[href="/shop"]').click();
-    await page.locator('.st-sidebar nav a[href="/companion"]').click();
+    await page.locator('.st-bottom a[href="/shop"]').click();
+    await page.locator('.st-bottom a[href="/companion"]').click();
   }
   await expect(page.locator("canvas")).toHaveCount(1);
   const after = await page.evaluate(async () =>
@@ -330,7 +330,7 @@ test("3D mounts once, releases resources on route changes and respects pause", a
     "aria-pressed",
     "true",
   );
-  await page.locator('.st-sidebar nav a[href="/courses"]').click();
+  await page.locator('.st-bottom a[href="/courses"]').click();
   await expect(page.locator("canvas")).toHaveCount(0);
   expect(
     (

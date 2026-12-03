@@ -360,7 +360,7 @@ for (const viewport of [
     await expect(page.locator(".st-skip")).toBeFocused();
     await page.keyboard.press("Enter");
     await expect(page.locator("#main-content")).toBeFocused();
-    await page.locator('.st-sidebar a[href="/courses"]').focus();
+    await page.locator('.st-bottom a[href="/courses"]').focus();
     await page.keyboard.press("Enter");
     await expect(page.locator("#catalog-search")).toBeVisible();
     await page.locator("#catalog-search").fill("Python");
