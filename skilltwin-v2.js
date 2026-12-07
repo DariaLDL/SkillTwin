@@ -1,3 +1,4 @@
+import { habitatView } from "./habitat.js";
 import { createProgressReader } from "./progress-cache.js";
 import { installIPhoneLayout } from "./iphone-layout.js";
 import { avatars, avatarMarkup } from "./avatars.js";
@@ -151,13 +152,13 @@ function grant(c, l, kind, index) {
   return true;
 }
 const coin = () =>
-  `<svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="17" r="13" fill="#c77b19"/><circle cx="16" cy="14.5" r="12" fill="#ffcf50" stroke="#f3a92e" stroke-width="2"/><circle cx="16" cy="14.5" r="8.5" fill="none" stroke="#ffec9e" stroke-width="1.7"/><path d="m16 8 2.2 4.1 4.6.6-3.4 3.3.9 4.5-4.3-2.2-4.3 2.2.9-4.5-3.4-3.3 4.6-.6Z" fill="#dc9220"/></svg>`;
+  `<svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="#253749" stroke="#d8e7f2" stroke-width="1.7"/><circle cx="16" cy="16" r="8" fill="none" stroke="#758da6"/><path d="m18 10-6 6h8l-6 6" fill="none" stroke="#f3f8ff" stroke-width="2" stroke-linejoin="round"/></svg>`;
 const gem = () =>
-  `<svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M7 5h18l6 10-15 14L1 15Z" fill="#8a60ec"/><path d="m7 5 5 10h8l5-10Z" fill="#c8b2ff"/><path d="M1 15h11l4 14Z" fill="#a58bfa"/><path d="M31 15H20l-4 14Z" fill="#6442c3"/><path d="m12 15 4 14 4-14Z" fill="#9676f1"/><path d="m7 5-6 10h11Z" fill="#e0d5ff"/></svg>`;
+  `<svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M8 6h16l6 9-14 14L2 15Z" fill="#0c6cbb" stroke="#94d6ff" stroke-width="1.2"/><path d="m8 6 4 9h8l4-9Z" fill="#4bbcff"/><path d="M2 15h28M8 6l8 23 8-23" fill="none" stroke="#d5edff" stroke-width="1.1"/></svg>`;
 const walletHTML = () =>
   `<div class="st-wallet" aria-label="Игровой баланс"><span class="st-wallet-coin" title="Монеты">${coin()}<b>${wallet().coins}</b></span><span class="st-wallet-gem" title="Кристаллы">${gem()}<b>${wallet().gems}</b></span></div>`;
 const twinPalette = [
-  { id: "charcoal", name: "Белый мишка", color: "#f7f6ff", price: 0 },
+  { id: "charcoal", name: "Белый мишка", color: "#f8fbff", price: 0 },
   { id: "lavender", name: "Лаванда", color: "#8b70e8", price: 30 },
   { id: "mint", name: "Мята", color: "#48b9a6", price: 35 },
   { id: "peach", name: "Персик", color: "#ed917c", price: 40 },
@@ -174,7 +175,7 @@ const twinClothes = [
 const ownedItem = (id) =>
   id === "none" || id === "charcoal" || (state.shopOwned || []).includes(id);
 const twinColor = () =>
-  twinPalette.find((x) => x.id === state.twinColor)?.color || "#f7f6ff";
+  twinPalette.find((x) => x.id === state.twinColor)?.color || "#f8fbff";
 const equipped = (type) =>
   state[equipmentKeys[type]] || (type === "accessory" ? "scarf" : "none");
 const outfitOverlay = () => {
@@ -196,7 +197,7 @@ const outfitOverlay = () => {
 const dailyGiftReady = () =>
   !(state.dailyGifts || []).includes(day(new Date()));
 const chestArt = () =>
-  `<svg class="st-chest-art" viewBox="0 0 320 240" aria-hidden="true"><defs><linearGradient id="chest-gold" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#fff0ad"/><stop offset=".43" stop-color="#f7bc4c"/><stop offset="1" stop-color="#c47620"/></linearGradient><linearGradient id="chest-wood" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#8a5bdf"/><stop offset=".55" stop-color="#5936ab"/><stop offset="1" stop-color="#35236d"/></linearGradient><linearGradient id="chest-top" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b8a0ff"/><stop offset=".5" stop-color="#8053db"/><stop offset="1" stop-color="#4f2da2"/></linearGradient><radialGradient id="chest-glow"><stop stop-color="#fff8c2"/><stop offset=".42" stop-color="#ffd66c" stop-opacity=".75"/><stop offset="1" stop-color="#ffd66c" stop-opacity="0"/></radialGradient></defs><ellipse cx="160" cy="215" rx="109" ry="12" fill="#34215e" opacity=".16"/><g class="st-chest-body"><path d="M61 128 84 116H239L259 130V195L239 211H80L61 195Z" fill="#312057"/><path d="M61 130H239V194Q239 207 226 207H75Q61 207 61 193Z" fill="url(#chest-wood)" stroke="#312057" stroke-width="4"/><path d="M239 132 259 123V193L239 207Z" fill="#42277f" stroke="#312057" stroke-width="3"/><path d="M65 139H235M65 179H235" stroke="#ad86f2" stroke-opacity=".28" stroke-width="3"/><path d="M80 131V205M216 131V205" stroke="#9d5b20" stroke-width="18"/><path d="M80 131V202M216 131V202" stroke="url(#chest-gold)" stroke-width="13"/><path d="M65 198H235" stroke="url(#chest-gold)" stroke-width="8"/><path d="M64 127H237L257 119L240 144H66Z" fill="#2e1b53"/></g><g class="st-chest-light"><ellipse cx="160" cy="108" rx="112" ry="89" fill="url(#chest-glow)"/><path d="M160 138 55 16 111 16ZM160 138 147 0 175 0ZM160 138 265 16 209 16Z" fill="#fff4b3" opacity=".8"/><ellipse cx="153" cy="133" rx="85" ry="10" fill="#fff9d8"/></g><g class="st-chest-lid"><path d="M61 132V104Q61 65 99 65H216Q251 65 259 105V123L239 137H61Z" fill="#442982" stroke="#302051" stroke-width="4"/><path d="M61 130V104Q61 65 99 65H201Q239 65 239 104V130Z" fill="url(#chest-top)" stroke="#302051" stroke-width="4"/><path d="M69 102Q70 75 101 75H199Q230 75 231 102" stroke="#d9c7ff" stroke-opacity=".45" stroke-width="5" fill="none"/><path d="M80 71V129M216 71V129" stroke="#a76929" stroke-width="18"/><path d="M80 71V129M216 71V129" stroke="url(#chest-gold)" stroke-width="13"/><path d="M61 129H239L258 120" stroke="url(#chest-gold)" stroke-width="10" stroke-linejoin="round"/></g><g class="st-chest-lock"><rect x="132" y="119" width="36" height="41" rx="9" fill="url(#chest-gold)" stroke="#9b6225" stroke-width="3"/><path d="m150 127 9 8-9 10-9-10Z" fill="#8054df" stroke="#4d2b9a" stroke-width="2"/><path d="M150 145v7" stroke="#74481c" stroke-width="4" stroke-linecap="round"/></g></svg>`;
+  `<svg class="st-chest-art" viewBox="0 0 320 240" aria-hidden="true"><defs><linearGradient id="chest-gold" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#bdd8ef"/><stop offset=".43" stop-color="#69a5da"/><stop offset="1" stop-color="#2e77b6"/></linearGradient><linearGradient id="chest-wood" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#62a1d8"/><stop offset=".55" stop-color="#3674ab"/><stop offset="1" stop-color="#234a6d"/></linearGradient><linearGradient id="chest-top" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b3d1ec"/><stop offset=".5" stop-color="#599bd5"/><stop offset="1" stop-color="#2d6ba2"/></linearGradient><radialGradient id="chest-glow"><stop stop-color="#cee2f3"/><stop offset=".42" stop-color="#89b8e2" stop-opacity=".75"/><stop offset="1" stop-color="#89b8e2" stop-opacity="0"/></radialGradient></defs><ellipse cx="160" cy="215" rx="109" ry="12" fill="#21425e" opacity=".16"/><g class="st-chest-body"><path d="M61 128 84 116H239L259 130V195L239 211H80L61 195Z" fill="#203d57"/><path d="M61 130H239V194Q239 207 226 207H75Q61 207 61 193Z" fill="url(#chest-wood)" stroke="#203d57" stroke-width="4"/><path d="M239 132 259 123V193L239 207Z" fill="#27567f" stroke="#203d57" stroke-width="3"/><path d="M65 139H235M65 179H235" stroke="#94bfe4" stroke-opacity=".28" stroke-width="3"/><path d="M80 131V205M216 131V205" stroke="#266297" stroke-width="18"/><path d="M80 131V202M216 131V202" stroke="url(#chest-gold)" stroke-width="13"/><path d="M65 198H235" stroke="url(#chest-gold)" stroke-width="8"/><path d="M64 127H237L257 119L240 144H66Z" fill="#1b3953"/></g><g class="st-chest-light"><ellipse cx="160" cy="108" rx="112" ry="89" fill="url(#chest-glow)"/><path d="M160 138 55 16 111 16ZM160 138 147 0 175 0ZM160 138 265 16 209 16Z" fill="#c2dbf0" opacity=".8"/><ellipse cx="153" cy="133" rx="85" ry="10" fill="#e0ecf7"/></g><g class="st-chest-lid"><path d="M61 132V104Q61 65 99 65H216Q251 65 259 105V123L239 137H61Z" fill="#295882" stroke="#203a51" stroke-width="4"/><path d="M61 130V104Q61 65 99 65H201Q239 65 239 104V130Z" fill="url(#chest-top)" stroke="#203a51" stroke-width="4"/><path d="M69 102Q70 75 101 75H199Q230 75 231 102" stroke="#d2e4f4" stroke-opacity=".45" stroke-width="5" fill="none"/><path d="M80 71V129M216 71V129" stroke="#2a6ca6" stroke-width="18"/><path d="M80 71V129M216 71V129" stroke="url(#chest-gold)" stroke-width="13"/><path d="M61 129H239L258 120" stroke="url(#chest-gold)" stroke-width="10" stroke-linejoin="round"/></g><g class="st-chest-lock"><rect x="132" y="119" width="36" height="41" rx="9" fill="url(#chest-gold)" stroke="#26649a" stroke-width="3"/><path d="m150 127 9 8-9 10-9-10Z" fill="#5d9ed6" stroke="#2b669a" stroke-width="2"/><path d="M150 145v7" stroke="#1d4b73" stroke-width="4" stroke-linecap="round"/></g></svg>`;
 const chestBurst = () =>
   `<div class="st-chest-burst" aria-hidden="true">${Array.from({ length: 9 }, (_, i) => `<span class="st-burst-item" style="--dx:${[-104, -73, -36, 0, 40, 78, 108, -55, 60][i]}px;--dy:${[-76, -110, -143, -158, -143, -110, -76, -50, -50][i]}px;--spin:${[-38, 32, -22, 8, 25, -25, 48, 18, -18][i]}deg;--delay:${(i % 3) * 0.045}s">${i % 3 === 1 ? gem() : coin()}</span>`).join("")}${Array.from({ length: 8 }, (_, i) => `<i class="st-chest-star" style="--angle:${i * 45}deg"></i>`).join("")}</div>`;
 const chestCard = (c, l, z) => {
@@ -207,6 +208,8 @@ const chestCard = (c, l, z) => {
 const lessonBuddy = (mood, message) =>
   `<div class="st-lesson-buddy ${mood}" role="status"><div class="st-buddy-motion">${bearHost({ hello: "wave", victory: "cheer", cheer: "cheer", think: "think" }[mood] || "idle")}<span class="st-buddy-spark" aria-hidden="true">✦</span></div><div><small>${esc(state.twinName || "Твин")}</small><p>${esc(message)}</p></div></div>`;
 const courseGroups = {
+  finance: "Финансы",
+  business: "Бизнес",
   ai: "Нейросети",
   python: "Программирование",
   java: "Программирование",
@@ -226,6 +229,7 @@ const catalogOrder = [
   "Бизнес",
   "Аналитика и данные",
   "Креатив",
+  "Финансы",
 ];
 const extraCatalogCourses = [
   {
@@ -651,6 +655,7 @@ let character = null,
   animationsPaused = Boolean(read("skilltwin:ui:liquid", {}).calm);
 document.documentElement.dataset.calmMotion = String(animationsPaused);
 const appearance = (over = {}) => ({
+  growth: level(),
   color: twinColor(),
   outfit: equipped("outfit"),
   hat: equipped("hat"),
@@ -917,7 +922,7 @@ function avatarPicker() {
 
 function welcome() {
   shell(
-    `<section class="lg-onboarding"><div class="lg-intro-copy"><span class="st-eyebrow">ТВОЯ СЛЕДУЮЩАЯ ВЕРСИЯ</span><h1>Маленький шаг.<br><span>Большое будущее.</span></h1><p>Осваивай новые навыки в своём ритме. Твин будет рядом на каждом шаге.</p><a class="st-button" href="/learn">Начать обучение ${icon("arrow", 18)}</a><a class="lg-signin" href="/account">У меня уже есть аккаунт ${icon("chevron", 12)}</a><div class="lg-intro-meta"><div><strong>12</strong><small>направлений</small></div><div><strong>148</strong><small>шагов к новому</small></div><div><strong>Твой</strong><small>темп обучения</small></div></div></div><div class="lg-intro-stage">${bearHost("wave", "lg-intro-bear")}<span class="lg-intro-caption">${icon("sparkles", 15)} Твой цифровой компаньон</span></div></section>`,
+    `<section class="lg-onboarding"><div class="lg-intro-copy"><span class="st-eyebrow">SKILLTWIN / EXPEDITION</span><h1>Учись. Открывай.<br><span>Расти вместе.</span></h1><p>Осваивай новые навыки в своём ритме. Твин будет рядом на каждом шаге.</p><a class="st-button" href="/learn">Начать обучение ${icon("arrow", 18)}</a><a class="lg-signin" href="/account">У меня уже есть аккаунт ${icon("chevron", 12)}</a><div class="lg-intro-meta"><div><strong>14</strong><small>направлений</small></div><div><strong>160</strong><small>шагов к новому</small></div><div><strong>Твой</strong><small>темп обучения</small></div></div></div><div class="lg-intro-stage">${bearHost("wave", "lg-intro-bear")}<span class="lg-intro-caption">${icon("sparkles", 15)} Твой цифровой компаньон</span></div></section>`,
   );
 }
 function skillMap() {
@@ -926,7 +931,7 @@ function skillMap() {
     n = lessons.filter((l) => done(c, l)).length,
     next = lessons.find((l) => !done(c, l));
   shell(
-    `<div class="st-page-heading"><div><span class="st-eyebrow">ТВОЯ ТРАЕКТОРИЯ</span><h1>Карта возможностей<span class="st-heading-dot">.</span></h1><p>Каждый урок — новый навык. Выбери точку и продолжи свой путь.</p></div><a class="st-outline" href="/courses">Все направления ${icon("arrow", 16)}</a></div>${picker()}<section class="lg-route-summary"><strong>${Math.round((n / lessons.length) * 100)}%</strong><div><h2>${esc(c.title)}</h2><p>${n} из ${lessons.length} уроков завершено · ${esc(c.outcome)}</p></div></section>${c.modules.map((m, i) => `<section class="lg-map-module"><header><span>${String(i + 1).padStart(2, "0")}</span><div><h2>${esc(m.title)}</h2><small>${m.lessons.filter((l) => done(c, l)).length} / ${m.lessons.length} шагов</small></div></header><div class="lg-map-nodes">${m.lessons.map((l) => `<a class="lg-skill-node ${done(c, l) ? "done" : l.id === next?.id ? "current" : ""}" data-skill-node href="${href(c, l)}" aria-label="${esc(l.title)} · ${done(c, l) ? "Завершён" : l.id === next?.id ? "Следующий урок" : "Открыть урок"}"><span>${icon(done(c, l) ? "check" : l.id === next?.id ? "play" : "learn", 22)}</span><b>${esc(l.title)}</b>${l.id === next?.id ? "<em>Продолжить</em>" : `<small>${l.minutes} мин</small>`}</a>`).join("")}</div></section>`).join("")}`,
+    `<div class="st-page-heading"><div><span class="st-eyebrow">ТВОЯ ТРАЕКТОРИЯ</span><h1>Карта возможностей<span class="st-heading-dot">.</span></h1><p>Каждый урок — новый навык. Выбери точку и продолжи свой путь.</p></div><a class="st-outline" href="/courses">Все направления ${icon("arrow", 16)}</a></div>${picker()}<section class="lg-route-summary"><strong>${Math.round((n / lessons.length) * 100)}%</strong><div><h2>${esc(c.title)}</h2><p>${n} из ${lessons.length} уроков завершено · ${esc(c.outcome)}</p></div></section>${c.modules.map((m, i) => `<section class="lg-map-module"><header><span>${String(i + 1).padStart(2, "0")}</span><div><h2>${esc(m.title)}</h2><small>${m.lessons.filter((l) => done(c, l)).length} / ${m.lessons.length} шагов</small></div></header><nav class="expedition-branches" aria-label="Развилки маршрута"><a href="/quick">Проверить себя →</a><a href="/achievements">Достижения →</a></nav><div class="lg-map-nodes">${m.lessons.map((l) => `<a class="lg-skill-node ${done(c, l) ? "done" : l.id === next?.id ? "current" : ""}" data-skill-node href="${href(c, l)}" aria-label="${esc(l.title)} · ${done(c, l) ? "Завершён" : l.id === next?.id ? "Следующий урок" : "Открыть урок"}"><span>${icon(done(c, l) ? "check" : l.id === next?.id ? "play" : "learn", 22)}</span><b>${esc(l.title)}</b>${l.id === next?.id ? "<em>Продолжить</em>" : `<small>${l.minutes} мин</small>`}</a>`).join("")}</div></section>`).join("")}`,
   );
   document.querySelector("#st-course").onchange = (e) => {
     const previous = state.course;
@@ -983,64 +988,99 @@ function home() {
   const c = course(),
     all = list(c),
     num = all.filter((l) => done(c, l)).length,
-    next = all.find((l) => !done(c, l)),
-    a = achievements(),
-    first = a.find((x) => !x.earned) || a[0];
-  const side = `${dailyCard()}<section class="st-card st-week-card"><div class="st-card-heading"><h3>Твой ритм</h3><span class="st-streak-pill">${icon("flame", 15)} ${streak()}</span></div>${weekMarkup()}<p>${days().size ? "Знания остаются с тобой, даже если сделать паузу." : "Первое занятие — начало твоей истории."}</p><a href="/progress" class="st-text-link">Моя статистика ${icon("arrow", 15)}</a></section><a class="st-next-award st-card" href="/achievements"><span class="st-award-icon ${first.tone}">${icon(first.icon, 27)}</span><div><small>СЛЕДУЮЩЕЕ ДОСТИЖЕНИЕ</small><h3>${first.name}</h3><p>${first.description}</p></div>${icon("chevron", 16)}</a><div class="st-side-note">${icon("heart", 17)}<p>Твин всегда рад тебе.<br>Пропуски не отнимают награды.</p></div>`;
-  const modules = c.modules
-    .map(
-      (m, mi) =>
-        `<section class="st-module"><div class="st-module-head"><span>${String(mi + 1).padStart(2, "0")}</span><div><h2>${esc(m.title)}</h2><small>${m.lessons.filter((l) => done(c, l)).length} из ${m.lessons.length} уроков пройдено</small></div></div><div class="st-v4-lessons">${m.lessons
-          .map((l) => {
-            const d = done(c, l),
-              n = l.id === next?.id;
-            return `<a class="st-v4-lesson ${d ? "done" : n ? "current" : ""}" href="${href(c, l)}"><span class="st-lesson-dot">${icon(d ? "check" : n ? "play" : "learn", 18)}</span><div><b>${esc(l.title)}</b><small>${l.minutes} мин · ${d ? "Завершён" : n ? "Твой следующий шаг" : "Теория и практика"}</small></div>${n ? '<span class="st-lesson-current">Начать</span>' : icon("chevron", 16)}</a>`;
-          })
-          .join("")}</div></section>`,
-    )
-    .join("");
-  shell(
-    `<div class="st-page-heading"><div><span class="st-eyebrow"><i class="st-small-sun">${icon("sun", 15)}</i> НОВЫЙ ДЕНЬ — НОВЫЕ ВОЗМОЖНОСТИ</span><h1>${state.name ? "Привет, " + esc(state.name) + "!" : "Привет! Рады тебя видеть"}<span class="st-heading-dot">.</span></h1><p>Давай сделаем ещё один шаг к тому, что тебе интересно.</p></div><span class="st-date">${new Date().toLocaleDateString("ru-RU", { day: "numeric", month: "long" })}</span></div><section class="st-welcome"><div class="st-welcome-copy"><span class="st-hero-tag"><i></i> ТВОЙ СПУТНИК В МИРЕ ЗНАНИЙ</span><h2>Ты учишься.<br>Твин растёт<span>.</span></h2><p>Новые навыки, маленькие победы<br>и друг, который всегда рядом.</p><a class="st-button" href="${next ? href(c, next) : "/courses"}">${num ? "Продолжить обучение" : "Начать свой путь"} ${icon("arrow", 18)}</a><div class="st-welcome-foot"><span class="st-mini-avatars" aria-hidden="true"><i>${icon("learn", 12)}</i><i>${icon("practice", 12)}</i><i>${icon("star", 12)}</i></span><span>Учимся с интересом.<br><b>Растём в своём темпе.</b></span></div></div><div class="st-bear-world"><div class="st-world-orbit orbit-one"></div><div class="st-world-orbit orbit-two"></div><span class="st-world-speck speck-one">✦</span><span class="st-world-speck speck-two">✧</span><div class="st-floating-card st-floating-code">${icon("code", 22)}<i></i><i></i></div><div class="st-floating-card st-floating-book">${icon("learn", 24)}</div><div class="st-bear-speech">${num ? "Растём вместе!" : "Давай знакомиться!"} <span>Я — ${esc(state.twinName || "Твин")}</span></div>${bearHost("wave", "st-home-bear")}<a href="/companion" class="st-bear-name"><span class="st-online"></span>${esc(state.twinName || "Твин")} <small>Уровень ${level()}</small>${icon("chevron", 13)}</a></div></section><section class="st-continue"><div class="st-course-monogram" style="--course-h:${worldTheme(c.id)[0]}">${esc(c.symbol)}</div><div class="st-continue-info"><span>${num ? "ПРОДОЛЖАЕМ С ТОГО ЖЕ МЕСТА" : "ТВОЙ ПЕРВЫЙ КУРС"}</span><h3>${esc(c.title)}</h3><div class="st-continue-progress"><div class="st-meter"><i style="width:${(num / all.length) * 100}%"></i></div><small>${num} / ${all.length}</small></div></div><a class="st-round-button" href="${next ? href(c, next) : "/courses"}" aria-label="${next ? "Открыть следующий урок" : "Выбрать курс"}">${icon("arrow", 20)}</a></section><a class="lg-journey-link" href="/skills"><span>${icon("sparkles", 24)}<span><b>Твой личный маршрут</b><small>${num} / ${all.length} шагов · ${esc(c.title)}</small></span></span>${icon("arrow", 18)}</a>${dailyTasksMarkup()}<div class="st-section-title"><div><span class="st-eyebrow">ТВОЯ ТРАЕКТОРИЯ</span><h2>Подойдёт именно тебе</h2></div><a href="/courses">Все курсы ${icon("arrow", 16)}</a></div><div class="st-recommendations">${recommendations()
-      .map(
-        ({ c, l, why, review }) =>
-          `<a href="${href(c, l)}" class="st-recommendation"><div class="st-rec-art" style="--course-h:${worldTheme(c.id)[0]}"><span>${icon(c.id === "ai" ? "sparkles" : ["python", "java", "javascript", "cpp", "sql", "web"].includes(c.id) ? "code" : "chart", 32)}</span><b>${esc(c.symbol)}</b><i>✦</i></div><div class="st-rec-info"><span>${esc(courseGroupName(c))} <i>·</i> ${l.minutes} мин</span><h3>${esc(l.title)}</h3><p>${why}</p><div class="st-rec-bottom"><small>${review ? "Повторить" : "Открыть урок"}</small>${icon("arrow", 17)}</div></div></a>`,
+    next = all.find((l) => !done(c, l));
+  const pending = courses.flatMap((c) =>
+    list(c)
+      .filter(
+        (l) => done(c, l) && rewardFor(c, l).finished && !rewardFor(c, l).chest,
       )
-      .join(
-        "",
-      )}</div><div class="st-section-title st-map-title"><div><span class="st-eyebrow">ШАГ ЗА ШАГОМ</span><h2>Твой учебный маршрут</h2></div>${picker()}</div>${modules}<div class="st-finish">${icon("flag", 24)}<div><h3>В конце пути — твой проект</h3><p>${esc(c.outcome)}</p></div></div>`,
-    side,
+      .map((l) => href(c, l)),
+  )[0];
+  const space = ["arctic", "orbit", "studio"].includes(state.habitat)
+    ? state.habitat
+    : "arctic";
+  shell(
+    habitatView({
+      icon,
+      bear: bearHost,
+      name: esc(state.twinName || "Твин"),
+      level: level(),
+      xp: xp(),
+      streak: streak(),
+      course: { title: esc(c.title) },
+      completed: num,
+      total: all.length,
+      next: next ? href(c, next) : "/courses",
+      chest: pending,
+      giftReady: dailyGiftReady(),
+      space,
+      tasks: dailyTasksMarkup(),
+      goal: state.goal,
+      minutes: Math.floor(todaySeconds() / 60),
+    }),
   );
-  document.querySelector("#st-course").onchange = (e) => {
-    state.course = e.target.value;
-    if (save()) home();
-    else toast("Не удалось сохранить выбор курса.");
+  document.querySelectorAll("[data-habitat-pose]").forEach(
+    (b) =>
+      (b.onclick = () => {
+        character?.setPose(b.dataset.habitatPose);
+        document.querySelector("#pet-bubble").textContent = {
+          wave: "Привет! Рад тебя видеть.",
+          cheer: "Вместе справимся со всем!",
+          sleep: "Отдых — тоже часть пути.",
+        }[b.dataset.habitatPose];
+      }),
+  );
+  document.querySelectorAll("[data-space-choice]").forEach(
+    (b) =>
+      (b.onclick = () => {
+        const old = state.habitat;
+        state.habitat = b.dataset.spaceChoice;
+        if (!save()) {
+          state.habitat = old;
+          toast("Не удалось сохранить пространство.");
+          return;
+        }
+        document.querySelector(".habitat-scene").dataset.space = state.habitat;
+        document
+          .querySelectorAll("[data-space-choice]")
+          .forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+        sound("click");
+      }),
+  );
+  document.querySelector("#st-daily-gift").onclick = () => {
+    if (!dailyGiftReady()) return;
+    const old = state.dailyGifts;
+    state.dailyGifts = [...(old || []), day(new Date())];
+    if (!save()) {
+      state.dailyGifts = old;
+      toast("Не удалось сохранить подарок.");
+      return;
+    }
+    home();
+    sound("coin");
+    rewardEffect("+10 монет в запасе экспедиции!");
   };
-  // A short greeting transitions smoothly into idle breathing.
-  clearTimeout(home.greeting);
-  home.greeting = setTimeout(() => {
-    if (path === "/learn" || path === "/") character?.setPose("idle");
-  }, 3200);
 }
 
 function itemArt(id) {
   const paths = {
     hoodie:
-      '<path d="m21 12-9 7-6 17 11 5 4-11v25h30V30l4 11 11-5-6-17-9-7-8 5h-6z" fill="#aa95e5"/><path d="m27 15 9 9 9-9M32 26v9m8-9v9m-13 8h18v7H27z" stroke="#e6dcff" fill="none" stroke-width="2.5"/>',
-    cap: '<path d="M12 40C10 8 56 5 57 39Z" fill="#9c83df"/><path d="M26 38c15-6 36-2 40 4-10 12-30 7-40 3Z" fill="#7154b3"/>',
+      '<path d="m21 12-9 7-6 17 11 5 4-11v25h30V30l4 11 11-5-6-17-9-7-8 5h-6z" fill="#3c9ce5"/><path d="m27 15 9 9 9-9M32 26v9m8-9v9m-13 8h18v7H27z" stroke="#cfeaff" fill="none" stroke-width="2.5"/>',
+    cap: '<path d="M12 40C10 8 56 5 57 39Z" fill="#489de0"/><path d="M26 38c15-6 36-2 40 4-10 12-30 7-40 3Z" fill="#2267a3"/>',
     beanie:
       '<path d="M16 40V29a20 20 0 0 1 40 0v11z" fill="#8ccab5"/><rect x="12" y="36" width="48" height="14" rx="6" fill="#a9decc"/><circle cx="36" cy="10" r="7" fill="#d2eee3"/>',
     headphones:
-      '<path d="M17 39V30a19 19 0 1 1 38 0v9" fill="none" stroke="#9478d3" stroke-width="7"/><rect x="10" y="30" width="15" height="23" rx="7" fill="#b59de8"/><rect x="47" y="30" width="15" height="23" rx="7" fill="#b59de8"/>',
+      '<path d="M17 39V30a19 19 0 1 1 38 0v9" fill="none" stroke="#3285ca" stroke-width="7"/><rect x="10" y="30" width="15" height="23" rx="7" fill="#78bcf1"/><rect x="47" y="30" width="15" height="23" rx="7" fill="#78bcf1"/>',
     glasses:
       '<g fill="#fff" fill-opacity=".6" stroke="#4d425d" stroke-width="3.5"><circle cx="21" cy="34" r="13"/><circle cx="51" cy="34" r="13"/><path d="M34 31h4M8 30l-4-4m60 4 4-4"/></g>',
     scarf:
-      '<path d="M14 24c13 7 31 7 44 0l-2 14c-13 6-27 6-40 0z" fill="#b4a0e5"/><path d="m32 37 15 1-4 24-14-2zm14 0 11-1 4 19-13 3z" fill="#8c70c6"/>',
+      '<path d="M14 24c13 7 31 7 44 0l-2 14c-13 6-27 6-40 0z" fill="#8ad6f5"/><path d="m32 37 15 1-4 24-14-2zm14 0 11-1 4 19-13 3z" fill="#328cd2"/>',
     backpack:
       '<rect x="17" y="16" width="38" height="44" rx="12" fill="#91cdbb"/><path d="M28 16V9h16v7" fill="none" stroke="#69a98f" stroke-width="4"/><rect x="23" y="37" width="26" height="17" rx="6" fill="#b7e5d2"/><path d="M29 26h14" stroke="#e7fbf0" stroke-width="3"/>',
     badge:
       '<path d="m23 41-5 23 17-9 18 9-5-23" fill="#baa3e5"/><circle cx="36" cy="29" r="22" fill="#efc674"/><path d="m36 14 4 9 10 1-8 7 2 10-8-5-8 5 2-10-8-7 10-1z" fill="#ffefb9"/>',
     sneakers:
-      '<path d="m9 28 18 4 11 11 20 4 3 12H8Q2 44 9 28" fill="#b7a1e7"/><path d="M7 54h53M25 36l-6 4m13 2-6 4" fill="none" stroke="#fff" stroke-width="4"/>',
+      '<path d="m9 28 18 4 11 11 20 4 3 12H8Q2 44 9 28" fill="#6aacdd"/><path d="M7 54h53M25 36l-6 4m13 2-6 4" fill="none" stroke="#fff" stroke-width="4"/>',
     none: '<circle cx="22" cy="20" r="9" fill="#eee4d7"/><circle cx="50" cy="20" r="9" fill="#eee4d7"/><ellipse cx="36" cy="36" rx="26" ry="23" fill="#fffcf4"/><circle cx="27" cy="32" r="3" fill="#51445b"/><circle cx="45" cy="32" r="3" fill="#51445b"/><ellipse cx="36" cy="41" rx="6" ry="4" fill="#51445b"/>',
   };
   return `<svg viewBox="0 0 72 72" aria-hidden="true">${paths[id] || paths.badge}</svg>`;
@@ -1488,8 +1528,8 @@ const worldThemes = {
 };
 const worldTheme = (id) => worldThemes[id] || worldThemes.ai;
 const worldArt = (id, symbol) => {
-  const [h, label] = worldTheme(id);
-  return `<div class="st-world-art lg-course-cover" style="--world-h:${h}" aria-hidden="true"><span class="st-world-label">${esc(label)}</span><svg viewBox="0 0 360 200" fill="none"><defs><linearGradient id="lg-${id}" x1="100" y1="20" x2="270" y2="190" gradientUnits="userSpaceOnUse"><stop stop-color="hsl(${h} 85% 85%)"/><stop offset=".4" stop-color="hsl(${h} 75% 64%)"/><stop offset="1" stop-color="hsl(${h} 65% 30%)"/></linearGradient></defs><g transform="translate(180 110) rotate(-30)"><ellipse rx="88" ry="46" stroke="url(#lg-${id})" stroke-width="24"/><ellipse rx="105" ry="64" stroke="url(#lg-${id})" opacity=".15"/><ellipse rx="60" ry="90" stroke="url(#lg-${id})" stroke-width="13" opacity=".75"/><ellipse rx="130" ry="78" stroke="url(#lg-${id})" opacity=".12"/></g><circle cx="265" cy="55" r="7" fill="url(#lg-${id})"/><path d="M40 172h70M285 30h35" stroke="url(#lg-${id})" opacity=".4"/></svg><span class="st-world-symbol">${esc(symbol)}</span></div>`;
+  const [, label, draw] = worldTheme(id);
+  return `<div class="st-world-art expedition-cover" aria-hidden="true"><span class="st-world-label">${esc(label)}</span><svg viewBox="0 0 260 170" fill="none"><path d="${draw}" stroke="#82caff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="130" cy="90" r="78" stroke="#5d9dcc" opacity=".15"/></svg><span class="st-world-symbol">${esc(symbol)}</span></div>`;
 };
 function catalog() {
   const baseItems = courses.map((c, i) => {
@@ -2366,7 +2406,7 @@ function render() {
   if (cm && courses.some((x) => x.id === cm[1])) {
     state.course = cm[1];
     save();
-    home();
+    skillMap();
     return;
   }
   if (path === "/shop") shop();

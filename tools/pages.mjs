@@ -95,7 +95,7 @@ export function semanticContent(m) {
 function staticContent(m) {
   const content =
     m.kind === "about"
-      ? `<h1>О SkillTwin</h1><p>${esc(m.description)}</p><p>12 курсов, 148 уроков, 167 вопросов с объяснениями. Материалы и задания доступны бесплатно, без обязательной регистрации.</p>${faqs.map(([q, a]) => `<section class="st-card"><h2>${esc(q)}</h2><p>${esc(a)}</p></section>`).join("")}<h2>Направления обучения</h2><ul>${courses.map((c) => `<li><a href="/courses/${c.id}">${esc(c.title)}</a> — ${courseLessons(c).length} уроков</li>`).join("")}</ul><p>Обновления и исходный код: <a href="https://github.com/DariaLDL/SkillTwin" rel="noopener noreferrer">GitHub SkillTwin</a>.</p>`
+      ? `<h1>О SkillTwin</h1><p>${esc(m.description)}</p><p>14 курсов, 160 уроков, 179 вопросов с объяснениями. Материалы и задания доступны бесплатно, без обязательной регистрации.</p>${faqs.map(([q, a]) => `<section class="st-card"><h2>${esc(q)}</h2><p>${esc(a)}</p></section>`).join("")}<h2>Направления обучения</h2><ul>${courses.map((c) => `<li><a href="/courses/${c.id}">${esc(c.title)}</a> — ${courseLessons(c).length} уроков</li>`).join("")}</ul><p>Обновления и исходный код: <a href="https://github.com/DariaLDL/SkillTwin" rel="noopener noreferrer">GitHub SkillTwin</a>.</p>`
       : `<h1>Страница не найдена</h1><p>Проверь адрес или выбери курс в каталоге.</p>`;
   return `<div class="st-app" style="display:block"><div class="st-content"><header class="st-section-title" style="flex-wrap:wrap;gap:16px"><a class="st-logo" href="/"><img src="/assets/favicon.svg" alt="" width="41" height="41"><span>skilltwin<span class="st-dot">.</span></span></a><a class="st-outline" href="/courses">Каталог курсов</a></header><main id="main-content">${content}<a class="st-button" href="/learn">Перейти к обучению</a></main><footer class="st-footer"><span>Учись в своём ритме.</span><a href="/about">О платформе</a></footer></div></div>`;
 }
@@ -118,7 +118,7 @@ export function renderPage(
       "<!-- ST:CSS -->",
       assets.css
         ? `<link rel="stylesheet" href="${esc(assets.css)}">`
-        : '<link rel="stylesheet" href="/skilltwin-v2.css"><link rel="stylesheet" href="/skilltwin-3.css"><link rel="stylesheet" href="/liquid-glass.css">',
+        : '<link rel="stylesheet" href="/skilltwin-v2.css"><link rel="stylesheet" href="/skilltwin-3.css"><link rel="stylesheet" href="/liquid-glass.css"><link rel="stylesheet" href="/electric.css">',
     )
     .replace(
       "<!-- ST:BODY -->",
@@ -140,5 +140,5 @@ export function sitemap(origin) {
     .join("\n")}\n</urlset>\n`;
 }
 export function llmsText(origin) {
-  return `# SkillTwin\n\n> Бесплатное обучение цифровым навыкам с виртуальным белым медведем Твином. 12 курсов и 148 уроков на русском языке.\n\n## О платформе\n- [Факты, ответы на вопросы и ограничения](${origin}/about)\n- [Каталог курсов](${origin}/courses)\n\n## Курсы\n${courses.map((c) => `- [${c.title}](${origin}/courses/${c.id}): ${c.description}`).join("\n")}\n\n## Ограничения\nНачать можно без регистрации. Гостевой прогресс хранится в браузере; облачное сохранение работает через аккаунт Supabase. Игровая валюта не продаётся за деньги. Практика проверяется по критериям самим учеником. Локальный наставник не является подключённой языковой моделью. Гарантий дохода, трудоустройства или квалификации нет.\n`;
+  return `# SkillTwin\n\n> Бесплатное обучение цифровым навыкам с виртуальным белым медведем Твином. 14 курсов и 160 уроков на русском языке.\n\n## О платформе\n- [Факты, ответы на вопросы и ограничения](${origin}/about)\n- [Каталог курсов](${origin}/courses)\n\n## Курсы\n${courses.map((c) => `- [${c.title}](${origin}/courses/${c.id}): ${c.description}`).join("\n")}\n\n## Ограничения\nНачать можно без регистрации. Гостевой прогресс хранится в браузере; облачное сохранение работает через аккаунт Supabase. Игровая валюта не продаётся за деньги. Практика проверяется по критериям самим учеником. Локальный наставник не является подключённой языковой моделью. Гарантий дохода, трудоустройства или квалификации нет.\n`;
 }

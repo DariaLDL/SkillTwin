@@ -42,7 +42,7 @@ export function registerMobileFlows(label, prefix) {
         ).toBeEnabled();
       }
       if (url === "/learn") {
-        const box = await page.locator(".st-welcome .st-button").boundingBox();
+        const box = await page.locator(".habitat-flight .st-button").boundingBox();
         expect(box.height).toBeGreaterThanOrEqual(44);
         await page.screenshot({
           path: `artifacts/screenshots/${prefix}-${info.project.name}.png`,

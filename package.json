@@ -15,7 +15,8 @@
     "test:performance": "node tools/performance.mjs",
     "test:android": "playwright test -c playwright.android.config.js",
     "verify:release": "node tools/verify-build.mjs",
-    "test:security": "node tools/security-check.mjs"
+    "test:security": "node tools/security-check.mjs",
+    "screenshots:expedition": "node tools/capture-expedition.mjs"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.2.8",

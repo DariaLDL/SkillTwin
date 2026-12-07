@@ -162,7 +162,7 @@ test("fallback preview resets a purchased or unpurchased fur colour back to whit
       .first()
       .locator("stop")
       .nth(1),
-  ).toHaveAttribute("stop-color", "#f9f5ef");
+  ).toHaveAttribute("stop-color", "#f8fbff");
   expect((await state(page)).shopSpent).toBeUndefined();
 });
 test("failed storage cannot mark daily tasks as claimed", async ({ page }) => {

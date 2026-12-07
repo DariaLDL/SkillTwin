@@ -12,9 +12,9 @@ import {
 } from "../seo.js";
 import { renderPage, sitemap, llmsText } from "../tools/pages.mjs";
 
-test("each of the 148 real lessons has a unique canonical and indexable metadata", () => {
+test("each of the 160 real lessons has a unique canonical and indexable metadata", () => {
   const routes = publicRoutes();
-  assert.equal(routes.length, 163);
+  assert.equal(routes.length, 177);
   assert.equal(new Set(routes).size, routes.length);
   const titles = new Set();
   for (const route of routes) {
@@ -71,11 +71,11 @@ test("the deployment origin is validated and consistently used in discovery file
     assert.throws(() => validateSiteURL(value));
   assert.equal(validateSiteURL(origin + "/"), origin);
   const xml = sitemap(origin);
-  assert.equal([...xml.matchAll(/<loc>/g)].length, 163);
+  assert.equal([...xml.matchAll(/<loc>/g)].length, 177);
   assert.ok(!xml.includes(defaultSiteURL));
   assert.ok(llmsText(origin).includes(origin + "/about"));
 });
-test("static lesson text is readable without scripts and all 148 pages can be generated", async () => {
+test("static lesson text is readable without scripts and all 160 pages can be generated", async () => {
   const template = await readFile(
     new URL("../index.html", import.meta.url),
     "utf8",
@@ -98,7 +98,7 @@ test("static lesson text is readable without scripts and all 148 pages can be ge
       assert.ok(!html.includes("<noscript>"));
     }
   }
-  assert.equal(lessons, 148);
+  assert.equal(lessons, 160);
 });
 test("the C++ final rewards working code rather than the length of a project name", () => {
   const c = courses.find((c) => c.id === "cpp");

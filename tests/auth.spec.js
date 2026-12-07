@@ -85,7 +85,7 @@ test("auth unavailable keeps the guest route usable", async ({ page }) => {
   await expect(page.locator(".st-auth-note")).toContainText("гостевой режим");
   await page.locator(".st-auth-back").click();
   await expect(page.locator(".st-app")).toBeVisible();
-  await expect(page.locator(".st-welcome")).toBeVisible();
+  await expect(page.locator(".habitat-scene")).toBeVisible();
 });
 
 test("auth contract: revision conflict can keep remote progress without deleting the guest copy", async ({

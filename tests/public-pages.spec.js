@@ -9,7 +9,7 @@ test("all sitemap pages remain readable without JavaScript at 320px", async ({
   const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
     (m) => new URL(m[1]).pathname,
   );
-  expect(paths).toHaveLength(163);
+  expect(paths).toHaveLength(177);
   const context = await browser.newContext({
     javaScriptEnabled: false,
     viewport: { width: 320, height: 640 },

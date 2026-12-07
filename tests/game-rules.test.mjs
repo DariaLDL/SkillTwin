@@ -11,7 +11,7 @@ import {
 import { courses } from "../courses.js";
 import { full } from "../lesson-content.js";
 test("retains every course, lesson and graded answer", () => {
-  assert.equal(courses.length, 12);
+  assert.equal(courses.length, 14);
   let count = 0;
   for (const c of courses)
     for (const l of c.modules.flatMap((m) => m.lessons)) {
@@ -29,7 +29,7 @@ test("retains every course, lesson and graded answer", () => {
             .find((d) => d.id === l.id);
       assert.ok(detail, `${c.id}/${l.id} full material`);
     }
-  assert.equal(count, 148);
+  assert.equal(count, 160);
 });
 test("balance derives from the existing v3 journal and spending", () => {
   assert.equal(

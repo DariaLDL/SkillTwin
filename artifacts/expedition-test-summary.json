@@ -1,0 +1,41 @@
+{
+  "recordedAt": "2026-12-07T17:56:27.773853+00:00",
+  "unit": {
+    "passed": 25
+  },
+  "browser": {
+    "chromium": {
+      "startTime": "2026-12-07T17:41:14.212Z",
+      "duration": 260908.184,
+      "expected": 45,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "webkit": {
+      "startTime": "2026-12-07T17:50:06.071Z",
+      "duration": 148301.54200000002,
+      "expected": 12,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "android": {
+      "startTime": "2026-12-07T17:52:35.629Z",
+      "duration": 79893.20499999999,
+      "expected": 9,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  },
+  "totalUniqueTests": 91,
+  "finalHabitatRegression": {
+    "passed": 3,
+    "includedInChromiumCount": true
+  },
+  "captureRoutes": 28,
+  "earnedRewardCaptures": 2,
+  "productionWrites": false,
+  "physicalDevicesTested": false
+}

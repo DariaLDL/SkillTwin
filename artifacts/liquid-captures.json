@@ -33,8 +33,8 @@
       "route": "welcome",
       "device": "mobile",
       "file": "liquid-welcome-mobile.png",
-      "width": 576,
-      "scrollWidth": 576
+      "width": 573,
+      "scrollWidth": 573
     },
     {
       "route": "skills",

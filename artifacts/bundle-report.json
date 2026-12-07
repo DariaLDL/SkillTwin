@@ -2,26 +2,26 @@
   "version": "3.0.0",
   "siteURL": "https://skilltwin-v2.pages.dev",
   "assets": {
-    "character": "/assets/character-AZGF4P6T.js",
-    "app": "/assets/app-5ZSFGOQI.js",
+    "character": "/assets/character-JXXBH244.js",
+    "app": "/assets/app-EFALNIKW.js",
     "account": "/assets/account-EEK64ADM.js",
     "cloud": "/assets/cloud-S2EWNNVB.js",
     "supabase": "/assets/supabase-ZVPSS3T6.js",
-    "lessons": "/assets/chunk-4EJYNTBJ.js",
-    "css": "/assets/app-c50204e15f36.css",
+    "lessons": "/assets/chunk-NIM4B4B5.js",
+    "css": "/assets/app-c9da79028f1e.css",
     "boot": "/assets/boot-3719d077c990.js"
   },
   "outputs": {
-    "assets/character-AZGF4P6T.js": {
-      "bytes": 544308,
-      "gzipBytes": 142295,
-      "brotliBytes": 141856,
+    "assets/character-JXXBH244.js": {
+      "bytes": 544415,
+      "gzipBytes": 142349,
+      "brotliBytes": 141819,
       "entryPoint": "character.js"
     },
-    "assets/app-5ZSFGOQI.js": {
-      "bytes": 435599,
-      "gzipBytes": 80088,
-      "brotliBytes": 99140,
+    "assets/app-EFALNIKW.js": {
+      "bytes": 430928,
+      "gzipBytes": 79321,
+      "brotliBytes": 98073,
       "entryPoint": "skilltwin-v2.js"
     },
     "assets/account-EEK64ADM.js": {
@@ -58,11 +58,16 @@
       "gzipBytes": 297,
       "brotliBytes": 285
     },
-    "assets/chunk-4EJYNTBJ.js": {
-      "bytes": 755235,
-      "gzipBytes": 94840,
-      "brotliBytes": 138181,
+    "assets/chunk-NIM4B4B5.js": {
+      "bytes": 755296,
+      "gzipBytes": 94887,
+      "brotliBytes": 138316,
       "entryPoint": "lesson-content.js"
+    },
+    "assets/chunk-66FKZCOX.js": {
+      "bytes": 71529,
+      "gzipBytes": 7997,
+      "brotliBytes": 10888
     },
     "assets/chunk-PVAE643M.js": {
       "bytes": 694,

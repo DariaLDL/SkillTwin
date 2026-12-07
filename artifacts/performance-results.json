@@ -1,7 +1,7 @@
 {
   "environment": "Headless Chromium on Linux with software WebGL (SwiftShader). Measurements are emulator diagnostics, not physical iPhone benchmarks.",
-  "recordedAt": "2026-12-02T03:59:36.000Z",
-  "label": "public-release-candidate",
+  "recordedAt": "2026-12-07T17:55:13.408Z",
+  "label": "expedition",
   "results": [
     {
       "cpuSlowdown": 1,
@@ -10,19 +10,18 @@
         390,
         844
       ],
-      "coldAppVisibleMs": 1699,
-      "coldEncodedBytes": 183309,
-      "coldRequests": 14,
+      "coldAppVisibleMs": 1905,
+      "coldEncodedBytes": 168226,
+      "coldRequests": 13,
       "mode": "vector",
       "renderedFrames": 89,
       "observedAnimationFPS": 29.6,
       "geometries": 0,
       "textures": 0,
       "longTasks": [
-        66,
-        561,
-        82,
-        80
+        197,
+        105,
+        115
       ]
     },
     {
@@ -32,19 +31,20 @@
         390,
         844
       ],
-      "coldAppVisibleMs": 2028,
-      "coldEncodedBytes": 183309,
-      "coldRequests": 14,
+      "coldAppVisibleMs": 2102,
+      "coldEncodedBytes": 168226,
+      "coldRequests": 13,
       "mode": "vector",
-      "renderedFrames": 90,
-      "observedAnimationFPS": 30,
+      "renderedFrames": 91,
+      "observedAnimationFPS": 30.2,
       "geometries": 0,
       "textures": 0,
       "longTasks": [
-        122,
-        208,
-        116,
-        443
+        60,
+        204,
+        143,
+        415,
+        57
       ]
     }
   ]

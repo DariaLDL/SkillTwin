@@ -1,0 +1,13 @@
+{
+  "createdAt": "2026-12-07T17:52:48.823308+00:00",
+  "archive": "SkillTwin-Expedition.zip",
+  "files": 276,
+  "bytes": 1516112,
+  "sha256": "745efcea8c4d52f0e2514d96d62c5386a0c950b2f6c3bf0aa73e0ca1d05b73ba",
+  "crcErrors": false,
+  "allEntriesMatchDist": true,
+  "siteURL": "https://skilltwin-v2.pages.dev/",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "productionPublished": false
+}

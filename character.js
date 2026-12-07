@@ -68,14 +68,14 @@ export function mountCharacter(host, options = {}) {
     materials.push(m);
     return m;
   };
-  const fur = mat("#fffaf2"),
+  const fur = mat("#f8fbff"),
     belly = mat("#fffdf8"),
     pink = mat("#efc6d0"),
     black = mat("#262337", 0.25),
     iris = mat("#413547", 0.23),
     white = mat("#ffffff", 0.2),
-    purple = mat("#8b73db"),
-    lilac = mat("#b5a0ec"),
+    purple = mat("#176ff3"),
+    lilac = mat("#63c7ff"),
     gold = mat("#f2b858", 0.3),
     mint = mat("#9dd8c5"),
     pawShade = mat("#d9cad8");
@@ -105,6 +105,11 @@ export function mountCharacter(host, options = {}) {
     return o;
   }
   const body = group(rig, 0, 0.93, 0);
+  const growth = Number(options.growth) || 1;
+  body.scale.setScalar(growth >= 10 ? 1.06 : growth >= 5 ? 1.03 : 1);
+  if (growth >= 5) {
+    ell(body, 0, 0.24, 0.47, 0.055, 0.07, 0.025, mat("#36b4ff", 0.3));
+  }
   const torsoGeometry = sphere.clone();
   const positions = torsoGeometry.attributes.position;
   for (let i = 0; i < positions.count; i++) {
@@ -159,11 +164,11 @@ export function mountCharacter(host, options = {}) {
     ell(head, s * 0.47, 0.48, -0.02, 0.235, 0.25, 0.18);
     ell(head, s * 0.47, 0.49, 0.13, 0.125, 0.14, 0.044, pink);
   });
-  ell(head, 0, 0, 0, 0.7, 0.63, 0.55);
+  ell(head, 0, 0, 0, 0.66, 0.61, 0.55);
   ell(head, 0, -0.23, 0.44, 0.36, 0.24, 0.17, belly);
   const eyes = [-1, 1].map((s) => {
     const e = group(head, s * 0.255, 0.015, 0.54);
-    ell(e, 0, 0, 0, 0.096, 0.12, 0.052, iris);
+    ell(e, 0, 0, 0, 0.105, 0.125, 0.052, iris);
     ell(e, s * -0.008, 0.0, 0.04, 0.071, 0.098, 0.03, black);
     ell(e, -0.026, 0.039, 0.066, 0.026, 0.03, 0.012, white);
     ell(e, 0.025, -0.035, 0.066, 0.011, 0.013, 0.009, white);
@@ -414,7 +419,7 @@ export function mountCharacter(host, options = {}) {
   };
   function setAppearance(a = {}) {
     options = { ...options, ...a };
-    fur.color.set(options.color || "#fffaf2");
+    fur.color.set(options.color || "#f8fbff");
     clothes.visible = options.outfit === "hoodie";
     sleeves.forEach((s) => (s.visible = clothes.visible));
     scarf.visible = options.accessory === "scarf";

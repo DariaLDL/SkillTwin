@@ -11,7 +11,7 @@ test("welcome keeps existing progress and skill map resumes the next real lesson
   });
   await page.goto("/");
   await expect(
-    page.getByRole("heading", { name: "Маленький шаг. Большое будущее." }),
+    page.getByRole("heading", { name: "Учись. Открывай. Расти вместе." }),
   ).toBeVisible();
   await page
     .getByRole("link", { name: "Начать обучение", exact: true })

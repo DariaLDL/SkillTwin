@@ -82,7 +82,7 @@ test("fresh dashboard, real recommendations, navigation and history", async ({
   );
   await expect(page.locator("[data-daily-minutes]")).toContainText("0");
   await page.locator('.st-bottom a[href="/courses"]').click();
-  await expect(page.locator(".st-course-card:not(.is-soon)")).toHaveCount(12);
+  await expect(page.locator(".st-course-card:not(.is-soon)")).toHaveCount(14);
   await page.locator("#catalog-search").fill("python");
   await expect(page.locator(".st-course-card")).toHaveCount(1);
   await page.locator('[data-course="python"]').click();

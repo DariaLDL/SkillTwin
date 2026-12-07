@@ -24,7 +24,7 @@ test("guest pages defer lesson data and auth; the real bundled SDK starts withou
   page.on("pageerror", (e) => errors.push(e.message));
   await page.route(/https:\/\/[^/]+\.supabase\.co\//, (r) => r.abort());
   await page.goto("/learn");
-  await expect(page.locator(".st-welcome")).toBeVisible();
+  await expect(page.locator(".habitat-scene")).toBeVisible();
   expect(seen).not.toContain(info.assets.lessons);
   expect(seen).not.toContain(info.assets.supabase);
   await page.goto("/lesson/1");

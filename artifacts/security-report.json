@@ -1,8 +1,8 @@
 {
-  "recordedAt": "2026-12-03T12:43:47.228Z",
+  "recordedAt": "2026-12-07T17:57:34.367Z",
   "gitleaksVersion": "8.30.1",
-  "sourceFiles": 89,
-  "sourceSnapshotSHA256": "8b77bebec53e1edae9de90040ebfd450b7aa9fab69e892676d8415d2463d28fd",
+  "sourceFiles": 101,
+  "sourceSnapshotSHA256": "b6a1c659450019e3405302d481b42651b826ef371c6860b0fdd6c0a035d741e8",
   "checks": [
     {
       "scope": "history",

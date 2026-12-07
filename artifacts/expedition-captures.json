@@ -1,0 +1,258 @@
+{
+  "recordedAt": "2026-12-07T17:54:27.723Z",
+  "errors": [],
+  "results": [
+    {
+      "name": "home",
+      "path": "/learn",
+      "device": "desktop",
+      "file": "home-desktop.png",
+      "render": "webgl",
+      "width": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "name": "companion",
+      "path": "/companion",
+      "device": "desktop",
+      "file": "companion-desktop.png",
+      "render": "webgl",
+      "width": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "name": "shop",
+      "path": "/shop",
+      "device": "desktop",
+      "file": "shop-desktop.png",
+      "render": "webgl",
+      "width": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "name": "courses",
+      "path": "/courses",
+      "device": "desktop",
+      "file": "courses-desktop.png",
+      "render": null,
+      "width": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "name": "skills",
+      "path": "/skills",
+      "device": "desktop",
+      "file": "skills-desktop.png",
+      "render": null,
+      "width": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "name": "lesson",
+      "path": "/courses/finance/lesson/1",
+      "device": "desktop",
+      "file": "lesson-desktop.png",
+      "render": "webgl",
+      "width": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "name": "practice",
+      "path": "/quick",
+      "device": "desktop",
+      "file": "practice-desktop.png",
+      "render": "webgl",
+      "width": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "name": "achievements",
+      "path": "/achievements",
+      "device": "desktop",
+      "file": "achievements-desktop.png",
+      "render": null,
+      "width": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "name": "statistics",
+      "path": "/progress",
+      "device": "desktop",
+      "file": "statistics-desktop.png",
+      "render": null,
+      "width": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "name": "profile",
+      "path": "/profile",
+      "device": "desktop",
+      "file": "profile-desktop.png",
+      "render": "webgl",
+      "width": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "name": "settings",
+      "path": "/settings",
+      "device": "desktop",
+      "file": "settings-desktop.png",
+      "render": null,
+      "width": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "name": "welcome",
+      "path": "/welcome",
+      "device": "desktop",
+      "file": "welcome-desktop.png",
+      "render": "webgl",
+      "width": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "name": "login",
+      "path": "/account",
+      "device": "desktop",
+      "file": "login-desktop.png",
+      "render": null,
+      "width": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "name": "signup",
+      "path": "/account",
+      "device": "desktop",
+      "file": "signup-desktop.png",
+      "render": null,
+      "width": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "name": "home",
+      "path": "/learn",
+      "device": "mobile",
+      "file": "home-mobile.png",
+      "render": "webgl",
+      "width": 390,
+      "scrollWidth": 390
+    },
+    {
+      "name": "companion",
+      "path": "/companion",
+      "device": "mobile",
+      "file": "companion-mobile.png",
+      "render": "webgl",
+      "width": 390,
+      "scrollWidth": 390
+    },
+    {
+      "name": "shop",
+      "path": "/shop",
+      "device": "mobile",
+      "file": "shop-mobile.png",
+      "render": "webgl",
+      "width": 390,
+      "scrollWidth": 390
+    },
+    {
+      "name": "courses",
+      "path": "/courses",
+      "device": "mobile",
+      "file": "courses-mobile.png",
+      "render": null,
+      "width": 390,
+      "scrollWidth": 390
+    },
+    {
+      "name": "skills",
+      "path": "/skills",
+      "device": "mobile",
+      "file": "skills-mobile.png",
+      "render": null,
+      "width": 390,
+      "scrollWidth": 390
+    },
+    {
+      "name": "lesson",
+      "path": "/courses/finance/lesson/1",
+      "device": "mobile",
+      "file": "lesson-mobile.png",
+      "render": "webgl",
+      "width": 390,
+      "scrollWidth": 390
+    },
+    {
+      "name": "practice",
+      "path": "/quick",
+      "device": "mobile",
+      "file": "practice-mobile.png",
+      "render": "webgl",
+      "width": 390,
+      "scrollWidth": 390
+    },
+    {
+      "name": "achievements",
+      "path": "/achievements",
+      "device": "mobile",
+      "file": "achievements-mobile.png",
+      "render": null,
+      "width": 390,
+      "scrollWidth": 390
+    },
+    {
+      "name": "statistics",
+      "path": "/progress",
+      "device": "mobile",
+      "file": "statistics-mobile.png",
+      "render": null,
+      "width": 390,
+      "scrollWidth": 390
+    },
+    {
+      "name": "profile",
+      "path": "/profile",
+      "device": "mobile",
+      "file": "profile-mobile.png",
+      "render": "webgl",
+      "width": 390,
+      "scrollWidth": 390
+    },
+    {
+      "name": "settings",
+      "path": "/settings",
+      "device": "mobile",
+      "file": "settings-mobile.png",
+      "render": null,
+      "width": 390,
+      "scrollWidth": 390
+    },
+    {
+      "name": "welcome",
+      "path": "/welcome",
+      "device": "mobile",
+      "file": "welcome-mobile.png",
+      "render": "webgl",
+      "width": 573,
+      "scrollWidth": 573
+    },
+    {
+      "name": "login",
+      "path": "/account",
+      "device": "mobile",
+      "file": "login-mobile.png",
+      "render": null,
+      "width": 390,
+      "scrollWidth": 390
+    },
+    {
+      "name": "signup",
+      "path": "/account",
+      "device": "mobile",
+      "file": "signup-mobile.png",
+      "render": null,
+      "width": 390,
+      "scrollWidth": 390
+    }
+  ]
+}
