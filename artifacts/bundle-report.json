@@ -1,0 +1,78 @@
+{
+  "version": "3.0.0",
+  "siteURL": "https://skilltwin-v2.pages.dev",
+  "assets": {
+    "character": "/assets/character-JXXBH244.js",
+    "app": "/assets/app-JOKCUPYB.js",
+    "account": "/assets/account-EEK64ADM.js",
+    "cloud": "/assets/cloud-S2EWNNVB.js",
+    "supabase": "/assets/supabase-ZVPSS3T6.js",
+    "lessons": "/assets/chunk-NIM4B4B5.js",
+    "css": "/assets/app-7838e6c4461d.css",
+    "boot": "/assets/boot-3719d077c990.js"
+  },
+  "outputs": {
+    "assets/character-JXXBH244.js": {
+      "bytes": 544415,
+      "gzipBytes": 142349,
+      "brotliBytes": 141819,
+      "entryPoint": "character.js"
+    },
+    "assets/app-JOKCUPYB.js": {
+      "bytes": 430928,
+      "gzipBytes": 79317,
+      "brotliBytes": 98068,
+      "entryPoint": "skilltwin-v2.js"
+    },
+    "assets/account-EEK64ADM.js": {
+      "bytes": 8285,
+      "gzipBytes": 2377,
+      "brotliBytes": 2518,
+      "entryPoint": "account.js"
+    },
+    "assets/cloud-S2EWNNVB.js": {
+      "bytes": 199,
+      "gzipBytes": 168,
+      "brotliBytes": 153,
+      "entryPoint": "cloud.js"
+    },
+    "assets/chunk-E5C5DDPI.js": {
+      "bytes": 9024,
+      "gzipBytes": 3053,
+      "brotliBytes": 3225
+    },
+    "assets/supabase-ZVPSS3T6.js": {
+      "bytes": 111068,
+      "gzipBytes": 30297,
+      "brotliBytes": 30937,
+      "entryPoint": "supabase-client.js"
+    },
+    "assets/chunk-STEU7V6L.js": {
+      "bytes": 155,
+      "gzipBytes": 144,
+      "brotliBytes": 126,
+      "entryPoint": "node_modules/@supabase/node-fetch/browser.js"
+    },
+    "assets/chunk-PI5NQVGR.js": {
+      "bytes": 455,
+      "gzipBytes": 297,
+      "brotliBytes": 285
+    },
+    "assets/chunk-NIM4B4B5.js": {
+      "bytes": 755296,
+      "gzipBytes": 94887,
+      "brotliBytes": 138316,
+      "entryPoint": "lesson-content.js"
+    },
+    "assets/chunk-66FKZCOX.js": {
+      "bytes": 71529,
+      "gzipBytes": 7997,
+      "brotliBytes": 10888
+    },
+    "assets/chunk-PVAE643M.js": {
+      "bytes": 694,
+      "gzipBytes": 404,
+      "brotliBytes": 392
+    }
+  }
+}

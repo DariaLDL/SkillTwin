@@ -1,0 +1,550 @@
+{
+  "config": {
+    "configFile": "/workspace/SkillTwin/playwright.iphone.config.js",
+    "rootDir": "/workspace/SkillTwin/tests",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "artifacts/iphone-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/workspace/SkillTwin/test-results-iphone",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "iPhone-SE",
+        "name": "iPhone-SE",
+        "testDir": "/workspace/SkillTwin/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "iphone.mobile.js"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "/workspace/SkillTwin/test-results-iphone",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "iPhone-13",
+        "name": "iPhone-13",
+        "testDir": "/workspace/SkillTwin/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "iphone.mobile.js"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "/workspace/SkillTwin/test-results-iphone",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "iPhone-15-Pro-Max",
+        "name": "iPhone-15-Pro-Max",
+        "testDir": "/workspace/SkillTwin/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "iphone.mobile.js"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "/workspace/SkillTwin/test-results-iphone",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "iPhone-landscape",
+        "name": "iPhone-landscape",
+        "testDir": "/workspace/SkillTwin/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "iphone.mobile.js"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.56.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "iphone.mobile.js",
+      "file": "iphone.mobile.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "iPhone Safari layout, navigation and readable forms",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone-SE",
+              "projectName": "iPhone-SE",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8525,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-12-07T17:50:06.877Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1335ae06f7fbdb50a9b2-9a12d1ef3d756c4b3ccb",
+          "file": "support/mobile-flows.js",
+          "line": 5,
+          "column": 3
+        },
+        {
+          "title": "iPhone Safari real practice, daily reward, avatar and wardrobe",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone-SE",
+              "projectName": "iPhone-SE",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 18988,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T17:50:15.903Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1335ae06f7fbdb50a9b2-55b1ffbc2a8834aa78ee",
+          "file": "support/mobile-flows.js",
+          "line": 33,
+          "column": 3
+        },
+        {
+          "title": "iPhone Safari signup and recovery client flows use an isolated API",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone-SE",
+              "projectName": "iPhone-SE",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2962,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T17:50:34.919Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1335ae06f7fbdb50a9b2-c9354f3ccbc1ed656a7f",
+          "file": "support/mobile-flows.js",
+          "line": 73,
+          "column": 3
+        },
+        {
+          "title": "iPhone Safari layout, navigation and readable forms",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone-13",
+              "projectName": "iPhone-13",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7855,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-12-07T17:50:38.788Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1335ae06f7fbdb50a9b2-ac1aa309b11af8764bd2",
+          "file": "support/mobile-flows.js",
+          "line": 5,
+          "column": 3
+        },
+        {
+          "title": "iPhone Safari real practice, daily reward, avatar and wardrobe",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone-13",
+              "projectName": "iPhone-13",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 21980,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T17:50:47.143Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1335ae06f7fbdb50a9b2-124046c228ddec2b4b8a",
+          "file": "support/mobile-flows.js",
+          "line": 33,
+          "column": 3
+        },
+        {
+          "title": "iPhone Safari signup and recovery client flows use an isolated API",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone-13",
+              "projectName": "iPhone-13",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3794,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T17:51:09.139Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1335ae06f7fbdb50a9b2-f060216e0e754bd7d822",
+          "file": "support/mobile-flows.js",
+          "line": 73,
+          "column": 3
+        },
+        {
+          "title": "iPhone Safari layout, navigation and readable forms",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone-15-Pro-Max",
+              "projectName": "iPhone-15-Pro-Max",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8751,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-12-07T17:51:14.215Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1335ae06f7fbdb50a9b2-21fa96b08dc9c79bcf0d",
+          "file": "support/mobile-flows.js",
+          "line": 5,
+          "column": 3
+        },
+        {
+          "title": "iPhone Safari real practice, daily reward, avatar and wardrobe",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone-15-Pro-Max",
+              "projectName": "iPhone-15-Pro-Max",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 22021,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T17:51:23.330Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1335ae06f7fbdb50a9b2-2c31f9c618e69e37122f",
+          "file": "support/mobile-flows.js",
+          "line": 33,
+          "column": 3
+        },
+        {
+          "title": "iPhone Safari signup and recovery client flows use an isolated API",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone-15-Pro-Max",
+              "projectName": "iPhone-15-Pro-Max",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3440,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T17:51:45.372Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1335ae06f7fbdb50a9b2-fa4dd17ce3793be80007",
+          "file": "support/mobile-flows.js",
+          "line": 73,
+          "column": 3
+        },
+        {
+          "title": "iPhone Safari layout, navigation and readable forms",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone-landscape",
+              "projectName": "iPhone-landscape",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9724,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-12-07T17:51:49.426Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1335ae06f7fbdb50a9b2-2619a2f1a97c8c2a2f23",
+          "file": "support/mobile-flows.js",
+          "line": 5,
+          "column": 3
+        },
+        {
+          "title": "iPhone Safari real practice, daily reward, avatar and wardrobe",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone-landscape",
+              "projectName": "iPhone-landscape",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 30066,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T17:51:59.485Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1335ae06f7fbdb50a9b2-1299bd0155b009d64ac8",
+          "file": "support/mobile-flows.js",
+          "line": 33,
+          "column": 3
+        },
+        {
+          "title": "iPhone Safari signup and recovery client flows use an isolated API",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone-landscape",
+              "projectName": "iPhone-landscape",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4322,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T17:52:29.613Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1335ae06f7fbdb50a9b2-1361f868c72f2906649d",
+          "file": "support/mobile-flows.js",
+          "line": 73,
+          "column": 3
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-07T17:50:06.071Z",
+    "duration": 148301.54200000002,
+    "expected": 12,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

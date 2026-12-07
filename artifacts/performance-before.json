@@ -1,0 +1,21 @@
+{
+  "environment": "Headless Chromium/Linux SwiftShader, before lazy 3D loading and adaptive SVG fallback",
+  "recordedAt": "2026-11-30T10:27:10.069Z",
+  "viewport": [
+    390,
+    844
+  ],
+  "network": "1.6 Mbps down / 80 ms latency; local uncompressed HTTP preview",
+  "results": [
+    {
+      "cpuSlowdown": 1,
+      "coldAppVisibleMs": 7761,
+      "observedAnimationFPS": 8.6
+    },
+    {
+      "cpuSlowdown": 4,
+      "coldAppVisibleMs": 8505,
+      "observedAnimationFPS": 8
+    }
+  ]
+}

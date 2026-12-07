@@ -1,0 +1,1096 @@
+/* SkillTwin Expedition: a spatial, mobile-first companion interface. */
+.st-modern .habitat-scene[data-growth="2"] .habitat-beacon {
+  box-shadow:
+    0 0 35px #1598ff65,
+    0 12px 0 #111821;
+}
+.st-modern .habitat-scene[data-growth="3"] .habitat-beacon {
+  border-color: #b9e8ff;
+  box-shadow:
+    0 0 45px #1598ff85,
+    0 12px 0 #111821;
+}
+@media (max-width: 700px) {
+  .st-modern .st-top-right .st-wallet-gem {
+    display: inline-flex;
+  }
+  .st-modern .st-top .st-audio {
+    display: none;
+  }
+  .st-modern .st-top-right {
+    gap: 7px;
+  }
+  .st-modern .st-wallet {
+    gap: 4px;
+  }
+  .st-modern .st-wallet > span {
+    padding: 5px 7px;
+  }
+  .st-modern .st-mobile-logo {
+    font-size: 18px;
+  }
+  .st-modern .st-top .lg-utilities a {
+    width: 26px;
+  }
+}
+:root {
+  color-scheme: dark;
+  --purple: #219bff;
+  --ink: #f4f6f8;
+  --muted: #a6adb7;
+  --line: #ffffff14;
+}
+.st-modern body,
+.st-modern .st-app {
+  background: #101317;
+  color: #f4f6f8;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --purple: #219bff;
+  --muted: #a6adb7;
+  --border: #ffffff18;
+}
+.st-modern .lg-ambient,
+.st-modern .st-app:before,
+.st-modern .st-auth-page:before {
+  display: none;
+}
+.st-modern .st-app h1 {
+  font-size: clamp(34px, 4vw, 56px);
+  font-weight: 600;
+  letter-spacing: -0.055em;
+}
+.st-modern .st-app h2 {
+  color: #f5f7fb;
+  font-size: 26px;
+  font-weight: 550;
+  letter-spacing: -0.04em;
+}
+.st-modern .st-app p {
+  color: #aab1bb;
+  font-size: 15px;
+  line-height: 1.75;
+}
+.st-modern .st-eyebrow,
+.st-modern .st-hero-tag,
+.st-modern .st-auth-kicker {
+  font-size: 12px;
+  letter-spacing: 1.3px;
+  color: #99a9b9;
+}
+.st-modern .st-top {
+  padding: 22px 40px;
+  min-height: 84px;
+}
+.st-modern .st-mobile-logo {
+  font-size: 23px;
+  letter-spacing: -1.3px;
+}
+.st-modern .st-mobile-logo img {
+  filter: none;
+  box-shadow: none;
+}
+.st-modern .st-heading-dot,
+.st-modern .st-mobile-logo span {
+  color: #289cff;
+}
+.st-modern .st-app .st-button,
+.st-modern .st-auth-card button[type="submit"] {
+  background: #258fff;
+  border: 0;
+  border-radius: 14px;
+  min-height: 52px;
+  color: #fff;
+  box-shadow: none;
+  font-size: 15px;
+  font-weight: 600;
+}
+.st-modern .st-app .st-button:hover {
+  background: #55aaff;
+  box-shadow: 0 6px 25px #168fff25;
+}
+.st-modern .st-outline {
+  border-radius: 12px;
+  color: #c7d7e9;
+  border-color: #536171;
+  background: transparent;
+  min-height: 46px;
+  font-size: 14px;
+}
+.st-modern .st-bottom {
+  background: #1b2028f2;
+  backdrop-filter: blur(16px);
+  border: 1px solid #ffffff15;
+  box-shadow: 0 8px 26px #0006;
+  max-width: 560px;
+  border-radius: 22px;
+}
+.st-modern .st-bottom .st-nav {
+  color: #9ba8b8 !important;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 15px;
+}
+.st-modern .st-bottom .st-nav.on {
+  background: #269cff18;
+  color: #65baff !important;
+  box-shadow: none;
+}
+.st-modern .st-avatar,
+.st-modern .st-app .st-avatar {
+  background: #263647;
+  color: #dae9fc;
+  border-color: #52657a;
+}
+.st-modern .st-card,
+.st-modern .st-module,
+.st-modern .st-recommendation,
+.st-modern .st-achievement-card,
+.st-modern .st-task {
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+  border-bottom: 1px solid #ffffff14;
+}
+.st-modern .st-app .st-meter i {
+  background: #269fff;
+  box-shadow: none;
+}
+.st-modern .st-meter {
+  background: #ffffff12;
+}
+.st-modern .st-content {
+  max-width: 1320px;
+  padding-top: 20px;
+}
+.habitat-home {
+  max-width: 1280px;
+  margin: auto;
+}
+.habitat-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.habitat-title span {
+  font:
+    12px ui-monospace,
+    monospace;
+  color: #8998aa;
+  letter-spacing: 2px;
+}
+.st-modern .habitat-title h1 {
+  font-size: 24px;
+  letter-spacing: -0.6px;
+  margin: 9px 0;
+}
+.habitat-level {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font:
+    14px ui-monospace,
+    monospace;
+  color: #78bdff !important;
+}
+.habitat-scene {
+  position: relative;
+  min-height: 540px;
+  isolation: isolate;
+  overflow: hidden;
+  background: #151b23;
+  border-radius: 4px;
+}
+.habitat-hud {
+  position: absolute;
+  top: 24px;
+  left: 28px;
+  right: 28px;
+  display: flex;
+  justify-content: space-between;
+  z-index: 4;
+  font-size: 14px;
+  color: #a9bacd;
+}
+.habitat-hud a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.habitat-hud b {
+  color: #f3f6fa;
+  font-weight: 500;
+}
+.habitat-hud svg {
+  color: #3fa9ff;
+}
+.habitat-architecture {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.habitat-architecture > i {
+  position: absolute;
+  height: 440px;
+  width: 1px;
+  background: #67acff16;
+  top: 35px;
+  left: 20%;
+  transform: rotate(25deg);
+}
+.habitat-architecture > i:nth-child(2) {
+  left: 80%;
+  transform: rotate(-25deg);
+}
+.habitat-architecture > i:nth-child(3) {
+  left: 50%;
+  height: 220px;
+  opacity: 0.5;
+}
+.habitat-floor {
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  height: 320px;
+  bottom: -170px;
+  transform: perspective(450px) rotateX(56deg);
+  background-image:
+    linear-gradient(#5098df20 1px, transparent 1px),
+    linear-gradient(90deg, #5098df20 1px, transparent 1px);
+  background-size: 50px 50px;
+  border-top: 1px solid #51b2ff55;
+}
+.habitat-moon {
+  position: absolute;
+  left: calc(50% - 135px);
+  top: 45px;
+  width: 270px;
+  height: 270px;
+  border: 1px solid #408ddd33;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 45px #3b8ede04,
+    inset 0 0 0 40px #3b8ede04;
+}
+.habitat-beacon {
+  position: absolute;
+  left: calc(50% - 170px);
+  bottom: 125px;
+  width: 340px;
+  height: 25px;
+  border: 2px solid #5ec0ff;
+  border-radius: 50%;
+  box-shadow:
+    0 0 20px #1598ff35,
+    0 12px 0 #111821;
+}
+.habitat-id {
+  position: absolute;
+  left: 38px;
+  top: 150px;
+  z-index: 3;
+  max-width: 240px;
+}
+.habitat-id > span {
+  color: #61b6ff;
+  font-size: 13px;
+}
+.st-modern .habitat-id h2 {
+  font-size: 64px;
+  font-weight: 400;
+  letter-spacing: -3px;
+  margin: 10px 0;
+}
+.st-modern .habitat-id p {
+  font-size: 14px;
+  max-width: 210px;
+}
+.habitat-bear {
+  position: absolute;
+  width: 420px;
+  height: 390px;
+  left: calc(50% - 210px);
+  bottom: 108px;
+  z-index: 2;
+  touch-action: pan-y;
+}
+.habitat-chest {
+  position: absolute;
+  right: 45px;
+  bottom: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  z-index: 4;
+  color: #bdcbe0 !important;
+}
+.habitat-chest svg:first-child {
+  width: 100px;
+  height: 90px;
+  transition: transform 0.2s;
+}
+.habitat-chest:hover svg:first-child {
+  transform: translateY(-5px) rotate(-5deg);
+}
+.habitat-chest.ready svg {
+  filter: drop-shadow(0 0 14px #168fff88);
+}
+.habitat-xp {
+  position: absolute;
+  bottom: 35px;
+  left: 28px;
+  width: 210px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  color: #94a6bc;
+  z-index: 3;
+}
+.habitat-xp b {
+  color: #d9e8fc;
+  font-weight: 500;
+}
+.habitat-xp > div {
+  height: 3px;
+  width: 100%;
+  background: #ffffff15;
+}
+.habitat-xp i {
+  display: block;
+  height: 100%;
+  background: #49adff;
+  transition: width 0.5s;
+}
+.habitat-emotions {
+  position: absolute;
+  bottom: 28px;
+  right: 28px;
+  display: flex;
+  gap: 9px;
+  z-index: 4;
+}
+.habitat-emotions button,
+.habitat-emotions a {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffffff20;
+  background: #283440;
+  color: #a6c5e9;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.habitat-emotions button:hover {
+  background: #294968;
+  color: #fff;
+}
+.habitat-space-picker {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 0;
+  border-bottom: 1px solid #ffffff15;
+  flex-wrap: wrap;
+}
+.habitat-space-picker span {
+  margin-right: auto;
+  font-size: 14px;
+  color: #899aaa;
+}
+.habitat-space-picker button {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: #a8b7c8;
+  padding: 10px 0;
+  font-size: 14px;
+}
+.habitat-space-picker button[aria-pressed="true"] {
+  color: #6bbdff;
+  border-color: #32a2ff;
+}
+.habitat-scene[data-space="orbit"] {
+  background: #090f1a;
+}
+.habitat-scene[data-space="orbit"] .habitat-moon {
+  border-style: dashed;
+  box-shadow: 0 0 0 60px #7bb6ff07;
+}
+.habitat-scene[data-space="orbit"] .habitat-architecture > i {
+  transform: rotate(70deg);
+  background: #66aeff50;
+}
+.habitat-scene[data-space="studio"] {
+  background: #20272b;
+}
+.habitat-scene[data-space="studio"] .habitat-moon {
+  border-radius: 0;
+  transform: rotate(45deg);
+  border-color: #b3c9d433;
+}
+.habitat-scene[data-space="studio"] .habitat-floor {
+  background-size: 100px 100px;
+}
+.st-modern .habitat-flight {
+  border: 0;
+  border-bottom: 1px solid #ffffff20;
+  background: transparent;
+  border-radius: 0;
+  padding: 26px 0;
+  margin: 0;
+  gap: 22px;
+  display: flex;
+  align-items: center;
+  box-shadow: none;
+}
+.habitat-flight-index {
+  height: 54px;
+  width: 54px;
+  border: 1px solid #5384ae;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #6cbdff;
+  flex-shrink: 0;
+}
+.st-modern .habitat-flight .st-continue-info > span {
+  font-size: 11px;
+  color: #9daaba;
+  letter-spacing: 1px;
+}
+.st-modern .habitat-flight h3 {
+  font-size: 23px;
+  font-weight: 500;
+}
+.habitat-flight .st-button {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.habitat-flight .st-continue-progress {
+  margin-top: 10px;
+  display: flex;
+  gap: 18px;
+}
+.habitat-flight .st-meter {
+  width: 140px;
+}
+.habitat-lower {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 60px;
+  margin-top: 24px;
+}
+.st-modern .habitat-missions .st-task {
+  padding: 20px 0;
+}
+.st-modern .habitat-missions .st-daily-tasks {
+  margin: 0;
+}
+.habitat-reward {
+  padding: 28px 0;
+}
+.habitat-reward > span {
+  font:
+    12px ui-monospace,
+    monospace;
+  color: #6cadde;
+}
+.st-modern .habitat-reward h2 {
+  font-size: 34px;
+  margin: 24px 0;
+}
+.habitat-reward p {
+  max-width: 350px;
+}
+.habitat-reward button {
+  margin-top: 20px;
+}
+.st-modern .lg-journey-link {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #ffffff20;
+  border-radius: 0;
+  padding: 20px 0;
+  color: #6abfff;
+}
+.st-modern .lg-map-module {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  border-left: 1px solid #335571;
+  margin-left: 20px;
+  padding: 24px 0 40px 30px;
+}
+.st-modern .lg-map-nodes {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 35px 20px;
+}
+.st-modern .lg-skill-node {
+  font-size: 14px;
+  color: #b9c9d9 !important;
+}
+.st-modern .lg-skill-node:nth-child(3n + 2) {
+  transform: translateY(25px);
+}
+.st-modern .lg-skill-node > span {
+  height: 72px;
+  width: 72px;
+  border-radius: 50%;
+  background: #1b2633;
+  border: 2px solid #38526d;
+  color: #aac0d7;
+}
+.st-modern .lg-skill-node.current > span {
+  background: #0b8dff;
+  color: white;
+  border: 3px solid #83caff;
+  box-shadow: 0 0 0 8px #229cff12;
+}
+.st-modern .lg-skill-node.done > span {
+  background: #173932;
+  color: #b8e3d2;
+  border-color: #447b6a;
+}
+.st-modern .lg-route-summary {
+  border: 0;
+  border-radius: 0;
+  padding: 25px 0;
+  border-bottom: 1px solid #ffffff20;
+  background: transparent;
+}
+.st-modern .lg-route-summary strong {
+  color: #5bb7ff;
+}
+.st-modern .st-course-grid,
+.st-modern .st-catalog-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 35px;
+}
+.st-modern .st-course-card {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 26px 0;
+  border-bottom: 1px solid #ffffff20;
+  box-shadow: none;
+}
+.st-modern .st-course-card .st-world-art {
+  height: 180px;
+  border-radius: 0;
+  background: #1a2531 !important;
+  --world-h: 210 !important;
+  border: 0;
+}
+.st-modern .st-course-meta > .st-tag {
+  background: none;
+  border: 0;
+  padding-left: 0;
+  color: #839fb7;
+  font-size: 12px;
+}
+.st-modern .st-course-card h2 {
+  font-size: 28px;
+}
+.st-modern .st-course-card p {
+  font-size: 15px;
+}
+.st-modern .st-course-actions .st-button {
+  background: transparent;
+  border: 1px solid #4880aa;
+  color: #81c1f3;
+}
+.st-modern .st-study-block,
+.st-modern .st-study-hero {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 26px 0;
+}
+.st-modern .st-study-hero .st-world-art {
+  display: none;
+}
+.st-modern .st-study-block p,
+.st-modern .st-study-block li {
+  font-size: 17px;
+  line-height: 1.9;
+  color: #c0c8d1;
+}
+.st-modern .st-study-symbol,
+.st-modern .st-lesson-buddy {
+  background: #1a232d;
+  border-radius: 4px;
+  border: 0;
+}
+.st-modern .st-option {
+  background: #1c2630;
+  border: 1px solid #3c5269;
+  border-radius: 12px;
+  font-size: 16px;
+  min-height: 65px;
+}
+.st-modern .st-option.chosen {
+  background: #143855;
+  border-color: #1a9fff;
+}
+.st-modern .st-option.correct {
+  background: #163b31;
+  border-color: #70b99b;
+}
+.st-modern .st-option.wrong {
+  background: #40252b;
+  border-color: #c9808c;
+}
+.st-modern .st-pet-stage {
+  background: #151e27;
+  border: 0;
+  border-radius: 0;
+  min-height: 570px;
+  position: relative;
+}
+.st-modern .st-pet-layout {
+  gap: 35px;
+}
+.st-modern .st-pet-layout .st-card {
+  padding: 24px 0;
+}
+.st-modern .st-motion-button {
+  border-radius: 50px;
+  background: #202c38;
+  border-color: #3c5166;
+  color: #bed3e6;
+  font-size: 14px;
+}
+.st-modern .st-motion-button[aria-pressed="true"] {
+  background: #114b76;
+  color: #93d0ff;
+  border-color: #278acc;
+}
+.st-modern .st-pet-bubble {
+  background: #263b4b;
+  border-color: #536c83;
+  color: #c3e3ff;
+  font-size: 14px;
+}
+.st-modern .st-fitting-room {
+  background: #16222b;
+  border: 0;
+  border-radius: 0;
+}
+.st-modern .st-item-card {
+  border: 0;
+  border-bottom: 1px solid #344858;
+  background: none;
+  border-radius: 0;
+  padding: 24px 12px;
+}
+.st-modern .st-item-preview {
+  border-radius: 50%;
+  background: #253541 !important;
+  aspect-ratio: 1;
+}
+.st-modern .st-item-card h3 {
+  font-size: 18px;
+}
+.st-modern .st-try-button {
+  background: transparent;
+  color: #69bdff;
+  border-radius: 10px;
+  border: 1px solid #305779;
+}
+.st-modern .st-profile-summary {
+  background: #18232c;
+  border-radius: 0;
+  border: 0;
+}
+.st-modern .st-achievements-banner {
+  background: #1a2934;
+  border: 0;
+  border-radius: 0;
+}
+.st-modern .st-achievement-medal {
+  border-radius: 50%;
+  background: #243d51;
+  color: #80bfff;
+}
+.st-modern .st-chart-column > div > i {
+  background: #2b9df5;
+}
+.st-modern .st-auth-page {
+  background: #101317;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.st-modern .lg-auth-scene {
+  background: none;
+}
+.st-modern .st-auth-card {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.st-modern .st-auth-card h1 {
+  font-size: 40px;
+}
+.st-modern .lg-auth-scene h2 {
+  font-size: 58px;
+}
+.st-modern .st-auth-logo span {
+  color: #249fff;
+}
+.st-modern .lg-onboarding {
+  background: #141c25;
+  border-radius: 0;
+}
+.st-modern .lg-onboarding:before {
+  display: none;
+}
+.st-modern .lg-intro-copy h1 span {
+  color: #4eb2ff;
+}
+.st-modern .lg-intro-stage:before {
+  border-color: #4599cf44;
+  border-radius: 0;
+  transform: rotate(20deg);
+}
+.st-modern .lg-intro-caption {
+  background: #142b3b;
+  border-color: #4580a1;
+  color: #c4e7ff;
+}
+@media (max-width: 700px) {
+  .st-modern .st-top {
+    padding: 16px 20px;
+    min-height: 76px;
+  }
+  .st-modern .st-content {
+    padding: 0 0 28px;
+  }
+  .st-modern .st-content:not(:has(.habitat-home)) {
+    padding: 10px 22px 28px;
+  }
+  .habitat-title {
+    padding: 12px 22px;
+    margin: 0;
+  }
+  .st-modern .habitat-title h1 {
+    font-size: 21px;
+  }
+  .habitat-title span {
+    font-size: 10px;
+  }
+  .habitat-scene {
+    min-height: 580px;
+    border-radius: 0;
+  }
+  .habitat-hud {
+    top: 22px;
+    left: 22px;
+    right: 22px;
+    font-size: 12px;
+  }
+  .habitat-id {
+    top: 87px;
+    left: 24px;
+    max-width: 190px;
+  }
+  .st-modern .habitat-id h2 {
+    font-size: 40px;
+    margin: 8px 0;
+  }
+  .st-modern .habitat-id p {
+    font-size: 13px;
+    max-width: 180px;
+  }
+  .habitat-bear {
+    width: 330px;
+    height: 340px;
+    left: calc(50% - 165px);
+    bottom: 100px;
+  }
+  .habitat-moon {
+    top: 140px;
+    left: calc(50% - 115px);
+    width: 230px;
+    height: 230px;
+  }
+  .habitat-beacon {
+    width: 260px;
+    left: calc(50% - 130px);
+    bottom: 105px;
+  }
+  .habitat-chest {
+    right: 14px;
+    bottom: 110px;
+    font-size: 10px;
+    gap: 3px;
+  }
+  .habitat-chest svg:first-child {
+    width: 70px;
+    height: 62px;
+  }
+  .habitat-xp {
+    left: 22px;
+    bottom: 38px;
+    width: 135px;
+    font-size: 11px;
+  }
+  .habitat-emotions {
+    right: 18px;
+    bottom: 25px;
+    gap: 5px;
+  }
+  .habitat-emotions button,
+  .habitat-emotions a {
+    width: 38px;
+    height: 38px;
+  }
+  .habitat-space-picker {
+    padding: 16px 22px;
+    gap: 14px;
+  }
+  .habitat-space-picker span {
+    width: 100%;
+    font-size: 12px;
+  }
+  .habitat-space-picker button {
+    font-size: 12px;
+  }
+  .st-modern .habitat-flight {
+    margin: 0 22px;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .st-modern .habitat-flight h3 {
+    font-size: 20px;
+  }
+  .habitat-flight .st-button {
+    width: 100%;
+    justify-content: center;
+  }
+  .habitat-lower {
+    display: block;
+    margin: 20px 22px;
+  }
+  .st-modern .habitat-reward h2 {
+    font-size: 30px;
+  }
+  .st-modern .st-daily-tasks h2 {
+    font-size: 24px;
+  }
+  .st-modern .st-task h3 {
+    font-size: 18px;
+  }
+  .st-modern .st-task p {
+    font-size: 14px;
+  }
+  .st-modern .st-bottom {
+    width: calc(100% - 24px);
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+  .st-modern .st-bottom .st-nav {
+    font-size: 11px;
+  }
+  .st-modern .lg-map-nodes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 14px;
+  }
+  .st-modern .lg-skill-node:nth-child(3n + 2) {
+    transform: none;
+  }
+  .st-modern .lg-skill-node:nth-child(2n) {
+    transform: translateY(35px);
+  }
+  .st-modern .lg-map-module {
+    margin-left: 8px;
+    padding-left: 20px;
+  }
+  .st-modern .lg-skill-node {
+    font-size: 13px;
+  }
+  .st-modern .st-app h1 {
+    font-size: 34px;
+  }
+  .st-modern .st-app h2 {
+    font-size: 24px;
+  }
+  .st-modern .st-study-block p {
+    font-size: 16px;
+  }
+  .st-modern .st-profile-layout {
+    display: block;
+  }
+  .st-modern .st-course-grid,
+  .st-modern .st-catalog-grid {
+    grid-template-columns: 1fr;
+  }
+  .st-modern .st-footer {
+    margin: 0 22px 120px;
+  }
+  .st-modern .st-profile-links a {
+    font-size: 14px;
+  }
+  .st-modern .lg-setting small {
+    font-size: 13px;
+  }
+  .st-modern .st-course-card .st-world-art {
+    height: 160px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .habitat-chest svg {
+    transition: none;
+  }
+}
+
+.expedition-branches {
+  display: flex;
+  gap: 20px;
+  margin: 12px 0 35px;
+  font-size: 14px;
+  color: #65baff;
+}
+.st-modern .lg-skill-node:after {
+  background: #5283aa55;
+}
+@media (max-width: 359px) {
+  .st-modern .st-top {
+    padding-inline: 14px;
+  }
+  .st-modern .st-mobile-logo {
+    font-size: 16px;
+    gap: 6px;
+  }
+  .st-modern .st-mobile-logo img {
+    width: 24px;
+    height: 24px;
+  }
+  .st-modern .st-wallet > span {
+    padding: 5px;
+    font-size: 11px;
+  }
+}
+@media (max-width: 700px) {
+  .st-modern .habitat-emotions button,
+  .st-modern .habitat-emotions a {
+    width: 44px;
+    height: 44px;
+  }
+  .st-modern .habitat-xp {
+    bottom: 88px;
+    width: calc(100% - 44px);
+  }
+  .st-modern .habitat-bear {
+    bottom: 135px;
+  }
+  .st-modern .habitat-beacon {
+    bottom: 140px;
+  }
+}
+@media (max-width: 700px) {
+  .st-modern .habitat-title h1 {
+    font-size: 21px;
+  }
+  .habitat-level {
+    flex-shrink: 0;
+    margin-left: 12px;
+  }
+  .habitat-title > div {
+    min-width: 0;
+  }
+}
+.st-modern .st-app .st-bear-name {
+  color: #d9e8f7 !important;
+  background: #172534eb;
+  border-color: #48627a;
+}
+.st-modern .st-app .st-bear-name small {
+  color: #b4cadf;
+}
+.st-modern .st-app .st-motion-toggle {
+  width: 44px;
+  height: 44px;
+  color: #c5dcef !important;
+  background: #20313ee6;
+  border-color: #728ba755;
+}
+.st-modern .st-app .st-outline {
+  color: #c7d7e9 !important;
+}
+.st-modern .st-course-progress-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.st-modern .st-course-progress {
+  min-width: 0;
+  max-width: 100%;
+}
+.st-modern .st-course-progress > div {
+  min-width: 0;
+}
+.st-modern .st-course-progress h3 {
+  overflow-wrap: anywhere;
+}
+.st-modern .st-course-progress p {
+  flex-wrap: wrap;
+}
+@media (max-width: 700px) {
+  .st-modern .st-course-progress-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .st-modern .st-page-heading {
+    display: block;
+  }
+  .st-modern .st-page-heading > .st-outline {
+    margin-top: 16px;
+    width: fit-content;
+  }
+  .st-modern .st-page-heading h1 {
+    overflow-wrap: normal;
+  }
+}
+.st-modern .lg-skill-node {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.st-modern .lg-skill-node:nth-child(n)::after {
+  display: block;
+  width: calc(100% - 64px);
+  left: calc(50% + 40px);
+  top: 35px;
+}
+.st-modern .lg-skill-node:nth-child(3n)::after,
+.st-modern .lg-skill-node:last-child::after {
+  display: none;
+}
+@media (max-width: 700px) {
+  .st-modern .lg-skill-node:nth-child(n)::after {
+    display: block;
+  }
+  .st-modern .lg-skill-node:nth-child(2n)::after,
+  .st-modern .lg-skill-node:last-child::after {
+    display: none;
+  }
+}
+/* Keep inherited legacy text readable on dark learning surfaces. */
+.st-modern .st-app .st-lesson-buddy p {
+  color: #c7d8e9 !important;
+}
+.st-modern .st-app .st-study-block h1,
+.st-modern .st-app .st-study-hero h1,
+.st-modern .st-app .st-quiz h1,
+.st-modern .st-app .st-results h1 {
+  color: #f5f7fb;
+}
+.st-modern .st-app .st-skip {
+  background: #1b344c;
+  color: #f4f8fc;
+  border-color: #65baff;
+}

@@ -1,0 +1,61 @@
+{
+  "errors": [],
+  "results": [
+    {
+      "route": "welcome",
+      "device": "desktop",
+      "file": "liquid-welcome-desktop.png",
+      "width": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "route": "skills",
+      "device": "desktop",
+      "file": "liquid-skills-desktop.png",
+      "width": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "route": "settings",
+      "device": "desktop",
+      "file": "liquid-settings-desktop.png",
+      "width": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "route": "account",
+      "device": "desktop",
+      "file": "liquid-account-desktop.png",
+      "width": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "route": "welcome",
+      "device": "mobile",
+      "file": "liquid-welcome-mobile.png",
+      "width": 573,
+      "scrollWidth": 573
+    },
+    {
+      "route": "skills",
+      "device": "mobile",
+      "file": "liquid-skills-mobile.png",
+      "width": 390,
+      "scrollWidth": 390
+    },
+    {
+      "route": "settings",
+      "device": "mobile",
+      "file": "liquid-settings-mobile.png",
+      "width": 390,
+      "scrollWidth": 390
+    },
+    {
+      "route": "account",
+      "device": "mobile",
+      "file": "liquid-account-mobile.png",
+      "width": 390,
+      "scrollWidth": 390
+    }
+  ]
+}

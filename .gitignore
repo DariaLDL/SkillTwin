@@ -1,0 +1,15 @@
+node_modules/
+dist/
+playwright-report/
+test-results/
+test-results-iphone/
+assets/character.bundle.js
+*.zip
+*.tgz
+.env
+.env.*
+test-results-android/
+.DS_Store
+coverage/
+*.pem
+*.key

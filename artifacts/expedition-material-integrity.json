@@ -1,0 +1,13 @@
+{
+  "baseCommit": "7630d70028391be29312992181341638b3d3c731",
+  "originalCourses": 12,
+  "originalLessons": 148,
+  "originalCatalogDeepEqual": true,
+  "originalFullContentDeepEqual": true,
+  "additiveCourses": [
+    "finance",
+    "business"
+  ],
+  "totalCourses": 14,
+  "totalLessons": 160
+}

@@ -1,0 +1,32 @@
+{
+  "version": "3.0.0",
+  "build": {
+    "version": "3.0.0",
+    "builtAt": "2026-12-02T03:55:04.356Z",
+    "siteURL": "https://skilltwin-v2.pages.dev",
+    "assets": {
+      "character": "/assets/character-AZGF4P6T.js",
+      "app": "/assets/app-HSZYSQFN.js",
+      "account": "/assets/account-4JPATUM7.js",
+      "cloud": "/assets/cloud-S2EWNNVB.js",
+      "supabase": "/assets/supabase-ZVPSS3T6.js",
+      "lessons": "/assets/chunk-4EJYNTBJ.js",
+      "css": "/assets/app-cd060edc6167.css",
+      "boot": "/assets/boot-3719d077c990.js"
+    }
+  },
+  "archives": [
+    {
+      "file": "SkillTwin-3.0-build.zip",
+      "files": 255,
+      "bytes": 1462995,
+      "sha256": "b8e6fd3713b0e9d789061aca112f0d958f8e45283eb8234352a42cf182baab4c"
+    },
+    {
+      "file": "SkillTwin-3.0-screenshots.zip",
+      "files": 19,
+      "bytes": 4286186,
+      "sha256": "6568bc1b6098f6cdd9b05e4abd28013a3a5b0b1b8bfd4e9f0eb6592aee4644bd"
+    }
+  ]
+}
