@@ -90,6 +90,7 @@ for (const course of ["finance", "business"])
   test(`${course} has real theory, exercises and an accessible lesson`, async ({
     page,
   }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/courses/" + course + "/lesson/1");
     await expect(page.locator("#study-next")).toBeVisible();
     await expect(page.locator(".st-study-hero h1")).not.toBeEmpty();
@@ -111,6 +112,19 @@ for (const course of ["finance", "business"])
         ["mobile", 390, 844],
       ]) {
         await page.setViewportSize({ width, height });
+        await page.evaluate(async () => {
+          document.activeElement?.blur();
+          await Promise.allSettled(
+            document
+              .getAnimations()
+              .filter((a) => a.effect?.getTiming().iterations !== Infinity)
+              .map((a) => a.finished),
+          );
+          await new Promise((resolve) =>
+            requestAnimationFrame(() => requestAnimationFrame(resolve)),
+          );
+          scrollTo(0, 0);
+        });
         await page.screenshot({
           path: `artifacts/screenshots/expedition/rewards-${device}.png`,
           fullPage: true,

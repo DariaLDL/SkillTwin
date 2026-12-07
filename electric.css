@@ -1079,3 +1079,18 @@
     display: none;
   }
 }
+/* Keep inherited legacy text readable on dark learning surfaces. */
+.st-modern .st-app .st-lesson-buddy p {
+  color: #c7d8e9 !important;
+}
+.st-modern .st-app .st-study-block h1,
+.st-modern .st-app .st-study-hero h1,
+.st-modern .st-app .st-quiz h1,
+.st-modern .st-app .st-results h1 {
+  color: #f5f7fb;
+}
+.st-modern .st-app .st-skip {
+  background: #1b344c;
+  color: #f4f8fc;
+  border-color: #65baff;
+}

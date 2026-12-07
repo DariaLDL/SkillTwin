@@ -3,12 +3,12 @@
   "siteURL": "https://skilltwin-v2.pages.dev",
   "assets": {
     "character": "/assets/character-JXXBH244.js",
-    "app": "/assets/app-EFALNIKW.js",
+    "app": "/assets/app-JOKCUPYB.js",
     "account": "/assets/account-EEK64ADM.js",
     "cloud": "/assets/cloud-S2EWNNVB.js",
     "supabase": "/assets/supabase-ZVPSS3T6.js",
     "lessons": "/assets/chunk-NIM4B4B5.js",
-    "css": "/assets/app-c9da79028f1e.css",
+    "css": "/assets/app-7838e6c4461d.css",
     "boot": "/assets/boot-3719d077c990.js"
   },
   "outputs": {
@@ -18,10 +18,10 @@
       "brotliBytes": 141819,
       "entryPoint": "character.js"
     },
-    "assets/app-EFALNIKW.js": {
+    "assets/app-JOKCUPYB.js": {
       "bytes": 430928,
-      "gzipBytes": 79321,
-      "brotliBytes": 98073,
+      "gzipBytes": 79317,
+      "brotliBytes": 98068,
       "entryPoint": "skilltwin-v2.js"
     },
     "assets/account-EEK64ADM.js": {

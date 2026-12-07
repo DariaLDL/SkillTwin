@@ -1275,7 +1275,7 @@ function rewardEffect(message) {
   el.innerHTML = Array.from(
     { length: 20 },
     (_, i) =>
-      `<i style="--x:${(i * 37) % 100}vw;--delay:${(i % 5) * 0.07}s;--rotation:${i * 39}deg;--color:${["#b69ce9", "#f4cb7a", "#9ad3c1"][i % 3]}"></i>`,
+      `<i style="--x:${(i * 37) % 100}vw;--delay:${(i % 5) * 0.07}s;--rotation:${i * 39}deg;--color:${["#37aaff", "#e7f1ff", "#7dbbdf"][i % 3]}"></i>`,
   ).join("");
   document.body.append(el);
   setTimeout(() => el.remove(), 2200);

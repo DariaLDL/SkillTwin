@@ -1,9 +1,9 @@
 {
-  "createdAt": "2026-12-07T17:52:48.823308+00:00",
+  "createdAt": "2026-12-07T18:03:30.375799+00:00",
   "archive": "SkillTwin-Expedition.zip",
   "files": 276,
-  "bytes": 1516112,
-  "sha256": "745efcea8c4d52f0e2514d96d62c5386a0c950b2f6c3bf0aa73e0ca1d05b73ba",
+  "bytes": 1515963,
+  "sha256": "86fb7e2360ad1a68996979d71d5cfa04c805ad8d9fc45afba5a108f9e94d094e",
   "crcErrors": false,
   "allEntriesMatchDist": true,
   "siteURL": "https://skilltwin-v2.pages.dev/",

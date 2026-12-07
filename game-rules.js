@@ -11,7 +11,7 @@ export const wardrobe = [
   },
   {
     id: "hoodie",
-    name: "Лавандовое худи",
+    name: "Худи экспедиции",
     type: "outfit",
     price: 65,
     tone: "purple",
