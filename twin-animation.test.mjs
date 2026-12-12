@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {MOTIONS,motionAt} from './twin-animation.js';
+import {MOTIONS,motionAt,poseFor} from './twin-animation.js';
 
 test('all motion curves remain finite for their full duration',()=>{
  for(const [mode,duration] of Object.entries(MOTIONS)){
@@ -25,4 +25,10 @@ test('reactions return to the idle pose at the end of their duration',()=>{
   const p=motionAt(mode,MOTIONS[mode],0,0);
   assert.ok(Math.abs(p.arm)<1e-10);assert.ok(Math.abs(p.jump)<1e-10);
  }
+});
+
+test('lesson events select genuinely distinct expression artwork',()=>{
+ assert.equal(poseFor('idle'),0);assert.equal(poseFor('hello'),1);assert.equal(poseFor('cheer'),2);assert.equal(poseFor('support'),3);assert.equal(poseFor('blink'),4);assert.equal(poseFor('victory'),5);
+ assert.equal(new Set(['idle','hello','cheer','support','blink','victory'].map(mode=>poseFor(mode))).size,6);
+ assert.equal(poseFor('idle',1),4);assert.equal(poseFor('cheer',1),2);
 });
